@@ -29,7 +29,11 @@ const TASKS = [
       expect: { name: "full_name", email: "email" } }
 ];
 
-const extId = [...crypto.createHash("sha256").update(EXT).digest("hex").slice(0, 32)]
+// Chromium hashes native path code units for unpacked extension IDs:
+// UTF-16LE on Windows, UTF-8 on POSIX. Hashing the JS string as UTF-8 on
+// Windows produces a different ID and makes the sidepanel URL look blocked.
+const extPathBytes = process.platform === "win32" ? Buffer.from(EXT, "utf16le") : Buffer.from(EXT, "utf8");
+const extId = [...crypto.createHash("sha256").update(extPathBytes).digest("hex").slice(0, 32)]
     .map((c) => String.fromCharCode(97 + parseInt(c, 16))).join("");
 
 (async () => {

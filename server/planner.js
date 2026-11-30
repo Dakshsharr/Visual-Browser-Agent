@@ -37,7 +37,7 @@ const VAULT_FIELDS = [
 ];
 
 const SUBMIT_WORDS = /\b(submit|apply|save|update|send|register|continue|proceed|confirm|next)\b/i;
-const SUCCESS_WORDS = /\b(success(fully)?|submitted|thank you|received|reference (no|number|id)|application id)\b/i;
+const SUCCESS_WORDS = /\b(success(fully)?|submitted|thank you|received|message sent|reference (no|number|id)|ticket (no|number|id)|application id)\b/i;
 const CONSENT_WORDS = /\b(agree|declare|consent|accept|confirm|certify)\b/i;
 const FORM_INTENT = /\b(fill|apply|submit|update|send|contact|register|book|enter|complete|message|write)\b/i;
 const STOP_WORDS = new Set("the a an to for of on in and my me with please this that page form from into fill out complete open go using details detail your our".split(" "));
