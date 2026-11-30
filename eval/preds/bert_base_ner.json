@@ -1,0 +1,693 @@
+{
+ "model": "/home/claude/models/Xenova/bert-base-NER",
+ "onnx": "onnx/model_int8.onnx",
+ "load_seconds": 0.2081151008605957,
+ "run_seconds": 2.5055534839630127,
+ "units": 213,
+ "predictions": [
+  {
+   "page": "01_aadhaar_update_form.html",
+   "unit": 5,
+   "start": 0,
+   "end": 17,
+   "label": "NAME",
+   "score": 0.9446,
+   "text": "Rohan Kumar Verma"
+  },
+  {
+   "page": "01_aadhaar_update_form.html",
+   "unit": 7,
+   "start": 0,
+   "end": 18,
+   "label": "NAME",
+   "score": 0.9281,
+   "text": "Suresh Kumar Verma"
+  },
+  {
+   "page": "01_aadhaar_update_form.html",
+   "unit": 10,
+   "start": 0,
+   "end": 7,
+   "label": "ORG",
+   "score": 0.9035,
+   "text": "Aadhaar"
+  },
+  {
+   "page": "01_aadhaar_update_form.html",
+   "unit": 13,
+   "start": 10,
+   "end": 27,
+   "label": "LOCATION",
+   "score": 0.8672,
+   "text": "Shanti Apartments"
+  },
+  {
+   "page": "01_aadhaar_update_form.html",
+   "unit": 13,
+   "start": 29,
+   "end": 38,
+   "label": "LOCATION",
+   "score": 0.9721,
+   "text": "Sector 21"
+  },
+  {
+   "page": "01_aadhaar_update_form.html",
+   "unit": 13,
+   "start": 40,
+   "end": 46,
+   "label": "LOCATION",
+   "score": 0.9852,
+   "text": "Dwarka"
+  },
+  {
+   "page": "01_aadhaar_update_form.html",
+   "unit": 13,
+   "start": 48,
+   "end": 57,
+   "label": "LOCATION",
+   "score": 0.9988,
+   "text": "New Delhi"
+  },
+  {
+   "page": "01_aadhaar_update_form.html",
+   "unit": 16,
+   "start": 0,
+   "end": 6,
+   "label": "ORG",
+   "score": 0.3384,
+   "text": "Mobile"
+  },
+  {
+   "page": "01_aadhaar_update_form.html",
+   "unit": 20,
+   "start": 0,
+   "end": 7,
+   "label": "ORG",
+   "score": 0.9035,
+   "text": "Aadhaar"
+  },
+  {
+   "page": "02_bank_dashboard.html",
+   "unit": 0,
+   "start": 14,
+   "end": 26,
+   "label": "NAME",
+   "score": 0.9839,
+   "text": "Priya Sharma"
+  },
+  {
+   "page": "02_bank_dashboard.html",
+   "unit": 1,
+   "start": 15,
+   "end": 27,
+   "label": "NAME",
+   "score": 0.926,
+   "text": "Priya Sharma"
+  },
+  {
+   "page": "02_bank_dashboard.html",
+   "unit": 3,
+   "start": 0,
+   "end": 16,
+   "label": "ORG",
+   "score": 0.9692,
+   "text": "IFSC HDFC0001234"
+  },
+  {
+   "page": "02_bank_dashboard.html",
+   "unit": 4,
+   "start": 0,
+   "end": 18,
+   "label": "LOCATION",
+   "score": 0.8238,
+   "text": "Branch Koramangala"
+  },
+  {
+   "page": "02_bank_dashboard.html",
+   "unit": 4,
+   "start": 20,
+   "end": 29,
+   "label": "LOCATION",
+   "score": 0.9987,
+   "text": "Bengaluru"
+  },
+  {
+   "page": "02_bank_dashboard.html",
+   "unit": 16,
+   "start": 14,
+   "end": 18,
+   "label": "ORG",
+   "score": 0.6432,
+   "text": "ACME"
+  },
+  {
+   "page": "02_bank_dashboard.html",
+   "unit": 24,
+   "start": 10,
+   "end": 21,
+   "label": "NAME",
+   "score": 0.8664,
+   "text": "Anil Sharma"
+  },
+  {
+   "page": "02_bank_dashboard.html",
+   "unit": 28,
+   "start": 17,
+   "end": 23,
+   "label": "ORG",
+   "score": 0.9903,
+   "text": "BESCOM"
+  },
+  {
+   "page": "02_bank_dashboard.html",
+   "unit": 34,
+   "start": 62,
+   "end": 66,
+   "label": "ORG",
+   "score": 0.6561,
+   "text": "MICR"
+  },
+  {
+   "page": "03_student_records.html",
+   "unit": 0,
+   "start": 0,
+   "end": 10,
+   "label": "ORG",
+   "score": 0.8893,
+   "text": "B.Tech CSE"
+  },
+  {
+   "page": "03_student_records.html",
+   "unit": 0,
+   "start": 13,
+   "end": 23,
+   "label": "MISC",
+   "score": 0.7561,
+   "text": "Semester 5"
+  },
+  {
+   "page": "03_student_records.html",
+   "unit": 9,
+   "start": 0,
+   "end": 11,
+   "label": "NAME",
+   "score": 0.8841,
+   "text": "Ananya Iyer"
+  },
+  {
+   "page": "03_student_records.html",
+   "unit": 15,
+   "start": 0,
+   "end": 15,
+   "label": "NAME",
+   "score": 0.9989,
+   "text": "Mohammed Faizan"
+  },
+  {
+   "page": "03_student_records.html",
+   "unit": 21,
+   "start": 0,
+   "end": 11,
+   "label": "NAME",
+   "score": 0.9603,
+   "text": "Kavya Reddy"
+  },
+  {
+   "page": "03_student_records.html",
+   "unit": 27,
+   "start": 0,
+   "end": 11,
+   "label": "NAME",
+   "score": 0.9252,
+   "text": "Arjun Singh"
+  },
+  {
+   "page": "03_student_records.html",
+   "unit": 32,
+   "start": 23,
+   "end": 33,
+   "label": "NAME",
+   "score": 0.9813,
+   "text": "Meera Nair"
+  },
+  {
+   "page": "03_student_records.html",
+   "unit": 33,
+   "start": 16,
+   "end": 22,
+   "label": "ORG",
+   "score": 0.664,
+   "text": "C. Lab"
+  },
+  {
+   "page": "04_ecommerce_order.html",
+   "unit": 3,
+   "start": 9,
+   "end": 14,
+   "label": "MISC",
+   "score": 0.6736,
+   "text": "Mouse"
+  },
+  {
+   "page": "04_ecommerce_order.html",
+   "unit": 4,
+   "start": 0,
+   "end": 5,
+   "label": "MISC",
+   "score": 0.8458,
+   "text": "USB-C"
+  },
+  {
+   "page": "04_ecommerce_order.html",
+   "unit": 8,
+   "start": 0,
+   "end": 19,
+   "label": "NAME",
+   "score": 0.9315,
+   "text": "Karthik Subramanian"
+  },
+  {
+   "page": "04_ecommerce_order.html",
+   "unit": 9,
+   "start": 8,
+   "end": 17,
+   "label": "LOCATION",
+   "score": 0.6241,
+   "text": "2nd Cross"
+  },
+  {
+   "page": "04_ecommerce_order.html",
+   "unit": 9,
+   "start": 19,
+   "end": 30,
+   "label": "LOCATION",
+   "score": 0.9952,
+   "text": "Indiranagar"
+  },
+  {
+   "page": "04_ecommerce_order.html",
+   "unit": 9,
+   "start": 32,
+   "end": 41,
+   "label": "LOCATION",
+   "score": 0.9991,
+   "text": "Bengaluru"
+  },
+  {
+   "page": "04_ecommerce_order.html",
+   "unit": 9,
+   "start": 43,
+   "end": 52,
+   "label": "LOCATION",
+   "score": 0.9994,
+   "text": "Karnataka"
+  },
+  {
+   "page": "05_login.html",
+   "unit": 1,
+   "start": 0,
+   "end": 8,
+   "label": "ORG",
+   "score": 0.7529,
+   "text": "Username"
+  },
+  {
+   "page": "05_login.html",
+   "unit": 5,
+   "start": 0,
+   "end": 6,
+   "label": "ORG",
+   "score": 0.6599,
+   "text": "Cancel"
+  },
+  {
+   "page": "05_login.html",
+   "unit": 6,
+   "start": 29,
+   "end": 31,
+   "label": "MISC",
+   "score": 0.4242,
+   "text": "IT"
+  },
+  {
+   "page": "06_checkout_payment.html",
+   "unit": 5,
+   "start": 0,
+   "end": 3,
+   "label": "ORG",
+   "score": 0.7511,
+   "text": "CVV"
+  },
+  {
+   "page": "06_checkout_payment.html",
+   "unit": 10,
+   "start": 20,
+   "end": 31,
+   "label": "LOCATION",
+   "score": 0.992,
+   "text": "Park Street"
+  },
+  {
+   "page": "06_checkout_payment.html",
+   "unit": 10,
+   "start": 33,
+   "end": 40,
+   "label": "LOCATION",
+   "score": 0.9985,
+   "text": "Kolkata"
+  },
+  {
+   "page": "06_checkout_payment.html",
+   "unit": 11,
+   "start": 38,
+   "end": 41,
+   "label": "ORG",
+   "score": 0.9857,
+   "text": "EMI"
+  },
+  {
+   "page": "07_hospital_record.html",
+   "unit": 0,
+   "start": 0,
+   "end": 18,
+   "label": "LOCATION",
+   "score": 0.9454,
+   "text": "City Care Hospital"
+  },
+  {
+   "page": "07_hospital_record.html",
+   "unit": 3,
+   "start": 0,
+   "end": 17,
+   "label": "NAME",
+   "score": 0.9177,
+   "text": "Lakshmi Narayanan"
+  },
+  {
+   "page": "07_hospital_record.html",
+   "unit": 6,
+   "start": 0,
+   "end": 4,
+   "label": "ORG",
+   "score": 0.9476,
+   "text": "ABHA"
+  },
+  {
+   "page": "07_hospital_record.html",
+   "unit": 8,
+   "start": 0,
+   "end": 11,
+   "label": "ORG",
+   "score": 0.9671,
+   "text": "Blood Group"
+  },
+  {
+   "page": "07_hospital_record.html",
+   "unit": 16,
+   "start": 0,
+   "end": 11,
+   "label": "ORG",
+   "score": 0.8873,
+   "text": "Telmisartan"
+  },
+  {
+   "page": "07_hospital_record.html",
+   "unit": 17,
+   "start": 27,
+   "end": 30,
+   "label": "ORG",
+   "score": 0.9924,
+   "text": "OPD"
+  },
+  {
+   "page": "07_hospital_record.html",
+   "unit": 18,
+   "start": 25,
+   "end": 34,
+   "label": "NAME",
+   "score": 0.9732,
+   "text": "R. Balaji"
+  },
+  {
+   "page": "08_scholarship_application.html",
+   "unit": 3,
+   "start": 0,
+   "end": 11,
+   "label": "NAME",
+   "score": 0.8597,
+   "text": "Sneha Patil"
+  },
+  {
+   "page": "08_scholarship_application.html",
+   "unit": 5,
+   "start": 0,
+   "end": 12,
+   "label": "NAME",
+   "score": 0.9408,
+   "text": "Sunita Patil"
+  },
+  {
+   "page": "08_scholarship_application.html",
+   "unit": 6,
+   "start": 0,
+   "end": 7,
+   "label": "LOCATION",
+   "score": 0.5533,
+   "text": "Aadhaar"
+  },
+  {
+   "page": "08_scholarship_application.html",
+   "unit": 6,
+   "start": 8,
+   "end": 10,
+   "label": "ORG",
+   "score": 0.4068,
+   "text": "No"
+  },
+  {
+   "page": "08_scholarship_application.html",
+   "unit": 8,
+   "start": 0,
+   "end": 5,
+   "label": "ORG",
+   "score": 0.8965,
+   "text": "APAAR"
+  },
+  {
+   "page": "08_scholarship_application.html",
+   "unit": 10,
+   "start": 0,
+   "end": 3,
+   "label": "ORG",
+   "score": 0.7256,
+   "text": "PAN"
+  },
+  {
+   "page": "08_scholarship_application.html",
+   "unit": 11,
+   "start": 0,
+   "end": 10,
+   "label": "ORG",
+   "score": 0.7301,
+   "text": "BXTPP4821K"
+  },
+  {
+   "page": "08_scholarship_application.html",
+   "unit": 16,
+   "start": 0,
+   "end": 4,
+   "label": "ORG",
+   "score": 0.8252,
+   "text": "IFSC"
+  },
+  {
+   "page": "08_scholarship_application.html",
+   "unit": 19,
+   "start": 0,
+   "end": 8,
+   "label": "ORG",
+   "score": 0.8512,
+   "text": "Kolhapur"
+  },
+  {
+   "page": "09_news_article.html",
+   "unit": 1,
+   "start": 0,
+   "end": 9,
+   "label": "LOCATION",
+   "score": 0.9994,
+   "text": "New Delhi"
+  },
+  {
+   "page": "09_news_article.html",
+   "unit": 3,
+   "start": 0,
+   "end": 7,
+   "label": "LOCATION",
+   "score": 0.9999,
+   "text": "India's"
+  },
+  {
+   "page": "09_news_article.html",
+   "unit": 3,
+   "start": 85,
+   "end": 91,
+   "label": "ORG",
+   "score": 0.9672,
+   "text": "Sensex"
+  },
+  {
+   "page": "09_news_article.html",
+   "unit": 3,
+   "start": 208,
+   "end": 217,
+   "label": "ORG",
+   "score": 0.8209,
+   "text": "BharatNet"
+  },
+  {
+   "page": "09_news_article.html",
+   "unit": 6,
+   "start": 12,
+   "end": 21,
+   "label": "NAME",
+   "score": 0.9972,
+   "text": "Aditi Rao"
+  },
+  {
+   "page": "10_profile_settings.html",
+   "unit": 12,
+   "start": 0,
+   "end": 15,
+   "label": "NAME",
+   "score": 0.8762,
+   "text": "Vikram Malhotra"
+  },
+  {
+   "page": "10_profile_settings.html",
+   "unit": 13,
+   "start": 26,
+   "end": 31,
+   "label": "LOCATION",
+   "score": 0.9997,
+   "text": "Delhi"
+  },
+  {
+   "page": "11_job_application.html",
+   "unit": 2,
+   "start": 11,
+   "end": 23,
+   "label": "NAME",
+   "score": 0.9579,
+   "text": "Nikhil Joshi"
+  },
+  {
+   "page": "11_job_application.html",
+   "unit": 2,
+   "start": 126,
+   "end": 145,
+   "label": "ORG",
+   "score": 0.9624,
+   "text": "Infotrend Analytics"
+  },
+  {
+   "page": "11_job_application.html",
+   "unit": 3,
+   "start": 12,
+   "end": 22,
+   "label": "LOCATION",
+   "score": 0.9883,
+   "text": "Baner Road"
+  },
+  {
+   "page": "11_job_application.html",
+   "unit": 3,
+   "start": 24,
+   "end": 28,
+   "label": "LOCATION",
+   "score": 0.9959,
+   "text": "Pune"
+  },
+  {
+   "page": "11_job_application.html",
+   "unit": 4,
+   "start": 39,
+   "end": 49,
+   "label": "ORG",
+   "score": 0.9086,
+   "text": "AKJPJ7765Q"
+  },
+  {
+   "page": "11_job_application.html",
+   "unit": 6,
+   "start": 9,
+   "end": 21,
+   "label": "NAME",
+   "score": 0.874,
+   "text": "Nikhil Joshi"
+  },
+  {
+   "page": "12_support_chat.html",
+   "unit": 4,
+   "start": 35,
+   "end": 42,
+   "label": "NAME",
+   "score": 0.76,
+   "text": "Aadhaar"
+  },
+  {
+   "page": "12_support_chat.html",
+   "unit": 4,
+   "start": 51,
+   "end": 54,
+   "label": "ORG",
+   "score": 0.9671,
+   "text": "KYC"
+  },
+  {
+   "page": "12_support_chat.html",
+   "unit": 5,
+   "start": 13,
+   "end": 20,
+   "label": "NAME",
+   "score": 0.7729,
+   "text": "aadhaar"
+  },
+  {
+   "page": "12_support_chat.html",
+   "unit": 5,
+   "start": 54,
+   "end": 64,
+   "label": "NAME",
+   "score": 0.9715,
+   "text": "Farah Khan"
+  },
+  {
+   "page": "12_support_chat.html",
+   "unit": 6,
+   "start": 10,
+   "end": 13,
+   "label": "ORG",
+   "score": 0.7088,
+   "text": "OTP"
+  },
+  {
+   "page": "12_support_chat.html",
+   "unit": 7,
+   "start": 10,
+   "end": 13,
+   "label": "ORG",
+   "score": 0.9928,
+   "text": "OTP"
+  },
+  {
+   "page": "12_support_chat.html",
+   "unit": 8,
+   "start": 12,
+   "end": 15,
+   "label": "ORG",
+   "score": 0.875,
+   "text": "KYC"
+  }
+ ]
+}

@@ -1,0 +1,377 @@
+{
+  "timestamp": "2026-11-17T05:06:32.658Z",
+  "extension": "../extension (commit 24357e9)",
+  "pages": 12,
+  "overall": {
+    "labeled": 104,
+    "fully_redacted": 66,
+    "partly_redacted": 0,
+    "missed": 38,
+    "flagged": 94,
+    "true_positives": 69,
+    "false_positives": 25,
+    "over_redaction": 0,
+    "precision": 0.7340425531914894,
+    "recall": 0.6346153846153846,
+    "strict_recall": 0.6346153846153846,
+    "f1": 0.6807174887892377
+  },
+  "per_category": [
+    {
+      "label": "AADHAAR",
+      "gt": 4,
+      "found": 4,
+      "predicted": 16,
+      "correct": 4,
+      "precision": 0.25,
+      "recall": 1,
+      "f1": 0.4
+    },
+    {
+      "label": "ADDRESS",
+      "gt": 7,
+      "found": 4,
+      "predicted": 6,
+      "correct": 5,
+      "precision": 0.8333333333333334,
+      "recall": 0.5714285714285714,
+      "f1": 0.6779661016949152
+    },
+    {
+      "label": "APAAR",
+      "gt": 1,
+      "found": 0,
+      "predicted": 0,
+      "correct": 0,
+      "precision": null,
+      "recall": 0,
+      "f1": null
+    },
+    {
+      "label": "BANK_ACCOUNT",
+      "gt": 3,
+      "found": 1,
+      "predicted": 1,
+      "correct": 1,
+      "precision": 1,
+      "recall": 0.3333333333333333,
+      "f1": 0.5
+    },
+    {
+      "label": "CARD",
+      "gt": 2,
+      "found": 2,
+      "predicted": 7,
+      "correct": 2,
+      "precision": 0.2857142857142857,
+      "recall": 1,
+      "f1": 0.4444444444444445
+    },
+    {
+      "label": "CARD_EXPIRY",
+      "gt": 1,
+      "found": 1,
+      "predicted": 1,
+      "correct": 1,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    {
+      "label": "CVV",
+      "gt": 1,
+      "found": 1,
+      "predicted": 1,
+      "correct": 1,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    {
+      "label": "DOB",
+      "gt": 8,
+      "found": 4,
+      "predicted": 5,
+      "correct": 4,
+      "precision": 0.8,
+      "recall": 0.5,
+      "f1": 0.6153846153846154
+    },
+    {
+      "label": "EDUCATION",
+      "gt": 0,
+      "found": 0,
+      "predicted": 1,
+      "correct": 0,
+      "precision": 0,
+      "recall": null,
+      "f1": null
+    },
+    {
+      "label": "EMAIL",
+      "gt": 12,
+      "found": 12,
+      "predicted": 12,
+      "correct": 12,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    {
+      "label": "EMPLOYEE_ID",
+      "gt": 1,
+      "found": 0,
+      "predicted": 0,
+      "correct": 0,
+      "precision": null,
+      "recall": 0,
+      "f1": null
+    },
+    {
+      "label": "EMPLOYMENT",
+      "gt": 1,
+      "found": 0,
+      "predicted": 0,
+      "correct": 0,
+      "precision": null,
+      "recall": 0,
+      "f1": null
+    },
+    {
+      "label": "FINANCIAL",
+      "gt": 2,
+      "found": 1,
+      "predicted": 1,
+      "correct": 1,
+      "precision": 1,
+      "recall": 0.5,
+      "f1": 0.6666666666666666
+    },
+    {
+      "label": "GENDER",
+      "gt": 1,
+      "found": 1,
+      "predicted": 1,
+      "correct": 1,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    {
+      "label": "HEALTH_ID",
+      "gt": 1,
+      "found": 0,
+      "predicted": 0,
+      "correct": 0,
+      "precision": null,
+      "recall": 0,
+      "f1": null
+    },
+    {
+      "label": "IFSC",
+      "gt": 3,
+      "found": 3,
+      "predicted": 3,
+      "correct": 3,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    {
+      "label": "MEDICAL",
+      "gt": 2,
+      "found": 0,
+      "predicted": 0,
+      "correct": 0,
+      "precision": null,
+      "recall": 0,
+      "f1": null
+    },
+    {
+      "label": "NAME",
+      "gt": 23,
+      "found": 7,
+      "predicted": 8,
+      "correct": 7,
+      "precision": 0.875,
+      "recall": 0.30434782608695654,
+      "f1": 0.4516129032258065
+    },
+    {
+      "label": "OTP",
+      "gt": 1,
+      "found": 0,
+      "predicted": 0,
+      "correct": 0,
+      "precision": null,
+      "recall": 0,
+      "f1": null
+    },
+    {
+      "label": "PAN",
+      "gt": 2,
+      "found": 2,
+      "predicted": 2,
+      "correct": 2,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    {
+      "label": "PASSPORT",
+      "gt": 1,
+      "found": 0,
+      "predicted": 0,
+      "correct": 0,
+      "precision": null,
+      "recall": 0,
+      "f1": null
+    },
+    {
+      "label": "PASSWORD",
+      "gt": 1,
+      "found": 1,
+      "predicted": 2,
+      "correct": 1,
+      "precision": 0.5,
+      "recall": 1,
+      "f1": 0.6666666666666666
+    },
+    {
+      "label": "PHONE",
+      "gt": 14,
+      "found": 12,
+      "predicted": 13,
+      "correct": 12,
+      "precision": 0.9230769230769231,
+      "recall": 0.8571428571428571,
+      "f1": 0.888888888888889
+    },
+    {
+      "label": "PIN_CODE",
+      "gt": 5,
+      "found": 5,
+      "predicted": 15,
+      "correct": 5,
+      "precision": 0.3333333333333333,
+      "recall": 1,
+      "f1": 0.5
+    },
+    {
+      "label": "STUDENT_ID",
+      "gt": 4,
+      "found": 0,
+      "predicted": 0,
+      "correct": 0,
+      "precision": null,
+      "recall": 0,
+      "f1": null
+    },
+    {
+      "label": "UPI",
+      "gt": 2,
+      "found": 0,
+      "predicted": 0,
+      "correct": 0,
+      "precision": null,
+      "recall": 0,
+      "f1": null
+    },
+    {
+      "label": "USERNAME",
+      "gt": 1,
+      "found": 1,
+      "predicted": 1,
+      "correct": 1,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    }
+  ],
+  "per_page": [
+    {
+      "page": "01_aadhaar_update_form.html",
+      "labeled": 15,
+      "missed": 0,
+      "flagged": 18,
+      "false_positives": 2
+    },
+    {
+      "page": "02_bank_dashboard.html",
+      "labeled": 9,
+      "missed": 5,
+      "flagged": 9,
+      "false_positives": 5
+    },
+    {
+      "page": "03_student_records.html",
+      "labeled": 22,
+      "missed": 13,
+      "flagged": 11,
+      "false_positives": 2
+    },
+    {
+      "page": "04_ecommerce_order.html",
+      "labeled": 4,
+      "missed": 2,
+      "flagged": 8,
+      "false_positives": 6
+    },
+    {
+      "page": "05_login.html",
+      "labeled": 2,
+      "missed": 0,
+      "flagged": 3,
+      "false_positives": 1
+    },
+    {
+      "page": "06_checkout_payment.html",
+      "labeled": 7,
+      "missed": 2,
+      "flagged": 7,
+      "false_positives": 1
+    },
+    {
+      "page": "07_hospital_record.html",
+      "labeled": 6,
+      "missed": 3,
+      "flagged": 4,
+      "false_positives": 0
+    },
+    {
+      "page": "08_scholarship_application.html",
+      "labeled": 12,
+      "missed": 2,
+      "flagged": 11,
+      "false_positives": 1
+    },
+    {
+      "page": "09_news_article.html",
+      "labeled": 2,
+      "missed": 1,
+      "flagged": 5,
+      "false_positives": 4
+    },
+    {
+      "page": "10_profile_settings.html",
+      "labeled": 10,
+      "missed": 2,
+      "flagged": 8,
+      "false_positives": 0
+    },
+    {
+      "page": "11_job_application.html",
+      "labeled": 10,
+      "missed": 7,
+      "flagged": 4,
+      "false_positives": 1
+    },
+    {
+      "page": "12_support_chat.html",
+      "labeled": 5,
+      "missed": 1,
+      "flagged": 6,
+      "false_positives": 2
+    }
+  ]
+}

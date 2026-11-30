@@ -32,6 +32,10 @@ globalThis.CONTEXT_DETECTION_RULES = [
             "present address",
             "correspondence address",
             "residential address",
+            "current address",
+            "home address",
+            "mailing address",
+            "communication address",
             "city"
         ],
         relationship: "next-cell-or-container"
@@ -50,5 +54,25 @@ globalThis.CONTEXT_DETECTION_RULES = [
             "pincode"
         ],
         relationship: "next-cell"
+    },
+    {
+        category: "Username",
+        keywords: ["username", "user name", "user id", "userid", "login id"],
+        relationship: "next-element"
+    },
+    {
+        category: "Password",
+        keywords: ["password", "passcode"],
+        relationship: "next-element"
+    },
+    {
+        category: "Phone Number",
+        keywords: ["mobile", "mobile number", "mobile no", "phone", "phone number", "contact number"],
+        relationship: "next-element"
+    },
+    {
+        category: "Email Address",
+        keywords: ["email", "email address", "email id", "e-mail"],
+        relationship: "next-element"
     }
 ];

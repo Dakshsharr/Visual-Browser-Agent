@@ -36,27 +36,36 @@ function preprocessImage(image) {
     });
 }
 
-async function recogniseText(image){
-    const worker = await createWorker("eng", 1, {
-        workerPath: chrome.runtime.getURL("ocr-assets/worker.min.js"),
-        corePath: chrome.runtime.getURL("ocr-assets/tesseract-core-simd.js"),
-        langPath: chrome.runtime.getURL("ocr-assets"),
-        workerBlobURL: false,
-        gzip: true
-    });
+// One Tesseract worker is created on first use and reused: starting a worker
+// takes about a second, recognising a screenshot is the only per-call cost.
+let workerPromise = null;
 
-    try {
-        const processedImage = await preprocessImage(image);
-        const result = await worker.recognize(processedImage, {}, {
-            text: true,
-            tsv: true
+function getWorker() {
+    if (!workerPromise) {
+        workerPromise = createWorker("eng", 1, {
+            workerPath: chrome.runtime.getURL("ocr-assets/worker.min.js"),
+            corePath: chrome.runtime.getURL("ocr-assets/tesseract-core-simd.js"),
+            langPath: chrome.runtime.getURL("ocr-assets"),
+            workerBlobURL: false,
+            gzip: true
+        }).catch((err) => {
+            workerPromise = null;
+            throw err;
         });
-        console.log("TESSERACT RESULT:", result);
-        console.log("TESSERACT DATA:", result.data);
-        return result.data;
-    } finally {
-        await worker.terminate();
     }
+    return workerPromise;
+}
+
+// Returns Tesseract's result data (text + TSV). Nothing is logged: the text can
+// contain personal data.
+async function recogniseText(image){
+    const worker = await getWorker();
+    const processedImage = await preprocessImage(image);
+    const result = await worker.recognize(processedImage, {}, {
+        text: true,
+        tsv: true
+    });
+    return result.data;
 }
 
 

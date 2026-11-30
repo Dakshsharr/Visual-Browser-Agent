@@ -1,11 +1,18 @@
 {
   "manifest_version": 3,
-  "name": "Browser Privacy Agent",
-  "version": "1.0.0",
-  "description": "Detects sensitive webpage elements locally.",
-  "permissions": ["activeTab", "webNavigation"],
+  "name": "Privacy Browser Agent",
+  "version": "2.0.0",
+  "description": "A browser agent that reads the screen on your device, removes personal data locally, and sends only sanitized context to a planner.",
+  "permissions": ["activeTab", "tabs", "scripting", "webNavigation", "storage", "sidePanel"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
   "action": {
-    "default_popup": "popup.html"
+    "default_title": "Open Privacy Browser Agent"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
   },
   "content_security_policy": {
     "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
@@ -13,16 +20,14 @@
   "content_scripts": [
     {
       "matches": ["<all_urls>"],
-      "js": ["rule.js", "context-rules.js","content.js"],
+      "js": ["rule.js", "context-rules.js", "content.js", "agent-content.js"],
       "run_at": "document_idle",
       "all_frames": true
     }
   ],
   "web_accessible_resources": [
     {
-      "resources": [
-        "ocr-assets/*"
-      ],
+      "resources": ["ocr-assets/*"],
       "matches": ["<all_urls>"]
     }
   ]

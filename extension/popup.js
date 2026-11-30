@@ -18,7 +18,36 @@ document.getElementById("scan").addEventListener(
                 currentWindow: true
             });
 
-            // 1. Capture screenshot
+            const frames = await chrome.webNavigation.getAllFrames({
+                tabId: tab.id
+            });
+
+            // Send a message to every frame; frames without the content
+            // script (e.g. about:blank) just return null.
+            const sendToAllFrames = (message) =>
+                Promise.all(
+                    frames.map((frame) =>
+                        chrome.tabs
+                            .sendMessage(tab.id, message, { frameId: frame.frameId })
+                            .then((response) => ({ frameId: frame.frameId, response }))
+                            .catch(() => ({ frameId: frame.frameId, response: null }))
+                    )
+                );
+
+            // 1. Find and redact sensitive data in every frame (DOM).
+            const scanResponses = await sendToAllFrames({ action: "SCAN_PAGE" });
+
+            const allResults = scanResponses.flatMap(({ frameId, response }) =>
+                (response?.results || []).map((item) => ({ ...item, frameId }))
+            );
+
+            // 2. After ALL frames are redacted (redaction can move things
+            //    around), measure where the redactions are now.
+            const measurements = await sendToAllFrames({ action: "MEASURE_REDACTIONS" });
+
+            // 3. Capture the screenshot right away, so it matches the
+            //    measurements. The sensitive DOM text is already replaced
+            //    with [REDACTED] in this screenshot.
             const screenshot = await chrome.tabs.captureVisibleTab(
                 tab.windowId,
                 { format: "png" }
@@ -32,16 +61,50 @@ document.getElementById("scan").addEventListener(
                 screenshotImage.onerror = reject;
             });
 
-            console.log("SCREENSHOT DIMENSIONS:", {
-                width: screenshotImage.naturalWidth,
-                height: screenshotImage.naturalHeight,
-                devicePixelRatio: window.devicePixelRatio
-            });
+            // 4. Convert DOM boxes (CSS pixels, per frame) to screenshot pixels.
+            const domBoxes = [];
+            let offscreenCount = 0;
+            let unplacedFrames = 0;
 
-            // 2. Run OCR
+            const top = measurements.find((m) => m.frameId === 0)?.response;
+
+            if (top?.viewport) {
+                const scaleX = screenshotImage.naturalWidth / top.viewport.width;
+                const scaleY = screenshotImage.naturalHeight / top.viewport.height;
+
+                measurements.forEach(({ response }) => {
+                    if (!response) return;
+                    offscreenCount += response.offscreen || 0;
+
+                    if (!response.frameOffset) {
+                        if (response.boxes?.length) unplacedFrames++;
+                        return;
+                    }
+
+                    response.boxes.forEach((box) => {
+                        const x1 = Math.max(0, box.x + response.frameOffset.x);
+                        const y1 = Math.max(0, box.y + response.frameOffset.y);
+                        const x2 = Math.min(top.viewport.width, box.x + box.width + response.frameOffset.x);
+                        const y2 = Math.min(top.viewport.height, box.y + box.height + response.frameOffset.y);
+
+                        if (x2 <= x1 || y2 <= y1) {
+                            offscreenCount++;
+                            return;
+                        }
+
+                        domBoxes.push({
+                            x: x1 * scaleX,
+                            y: y1 * scaleY,
+                            width: (x2 - x1) * scaleX,
+                            height: (y2 - y1) * scaleY
+                        });
+                    });
+                });
+            }
+
+            // 5. Run OCR on the screenshot to catch what the DOM scan missed
+            //    (text in images, canvas, etc.).
             const ocr_res = await recogniseText(screenshot);
-
-            console.log("OCR RAW TEXT:", ocr_res.text);
 
             const tsv = ocr_res.tsv;
 
@@ -49,30 +112,12 @@ document.getElementById("scan").addEventListener(
                 throw new Error("OCR TSV is not a string.");
             }
 
-            // 3. Extract and group OCR words
             const ocrWords = extractOCRWords(tsv);
             const ocrLines = groupOCRWords(ocrWords);
 
-            console.log("OCR WORD COUNT:", ocrWords.length);
-
-            console.table(
-                ocrLines.map((line, index) => ({
-                    index,
-                    text: line.text,
-                    wordCount: line.words.length
-                }))
-            );
-
-            // 4. Detect sensitive information using OCR
             const contextualDetections =
                 detectContextualOCRValues(ocrLines);
 
-            console.log(
-                "CONTEXTUAL OCR DETECTIONS:",
-                contextualDetections
-            );
-
-            // 5. Collect OCR redaction boxes
             const contextualBoxes = Array.from(
                 new Map(
                     contextualDetections
@@ -84,96 +129,16 @@ document.getElementById("scan").addEventListener(
                 ).values()
             );
 
-            // 6. Scan DOM across all frames
-            const frames = await chrome.webNavigation.getAllFrames({
-                tabId: tab.id
-            });
-
-            let allResults = [];
-
-            for (const frame of frames) {
-                try {
-                    const response = await chrome.tabs.sendMessage(
-                        tab.id,
-                        { action: "SCAN_PAGE" },
-                        { frameId: frame.frameId }
-                    );
-
-                    if (response?.results) {
-                        allResults.push(
-                            ...response.results.map(item => ({
-                                ...item,
-                                frameId: frame.frameId,
-                                viewport: response.viewport
-                            }))
-                        );
-                    }
-                } catch (error) {
-                    console.warn(
-                        "Could not scan frame:",
-                        frame.frameId,
-                        error
-                    );
-                }
-            }
-
-
-            // 7. Collect positions of ALL DOM-detected
-            // sensitive elements in the top-level frame.
-            const domBoxes = [];
-
-            const topFrameResult = allResults.find(
-                item =>
-                    item.frameId === 0 &&
-                    item.bounds &&
-                    item.viewport
-            );
-
-            if (topFrameResult) {
-                const viewport = topFrameResult.viewport;
-
-                const scaleX =
-                    screenshotImage.naturalWidth / viewport.width;
-
-                const scaleY =
-                    screenshotImage.naturalHeight / viewport.height;
-
-                allResults
-                    .filter(item =>
-                        item.frameId === 0 &&
-                        item.bounds
-                    )
-                    .forEach(item => {
-                        domBoxes.push({
-                            x: item.bounds.x * scaleX,
-                            y: item.bounds.y * scaleY,
-                            width: item.bounds.width * scaleX,
-                            height: item.bounds.height * scaleY
-                        });
-                    });
-            }
-
-            console.log("DOM REDACTION BOXES:", domBoxes);
-
-            // 8. Combine OCR and DOM redaction boxes.
-            const allBoxes = [
-                ...contextualBoxes,
-                ...domBoxes
-            ];
-
+            // 6. Combine OCR and DOM boxes and black them out.
             const uniqueBoxes = Array.from(
                 new Map(
-                    allBoxes.map(box => [
+                    [...contextualBoxes, ...domBoxes].map(box => [
                         `${box.x}-${box.y}-${box.width}-${box.height}`,
                         box
                     ])
                 ).values()
             );
 
-            console.log("SENSITIVE BOXES:", uniqueBoxes);
-
-
-            // 9. Redact screenshot
             const redactedScreenshot = await redactScreenshot(
                 screenshot,
                 uniqueBoxes
@@ -183,7 +148,8 @@ document.getElementById("scan").addEventListener(
             resultdiv.replaceChildren();
 
             const heading = document.createElement("h3");
-            heading.textContent = `DOM Detected: ${allResults.length}`;
+            heading.textContent = `DOM Detected: ${allResults.length}` +
+                (frames.length > 1 ? ` (across ${frames.length} frames)` : "");
             resultdiv.appendChild(heading);
 
             allResults.forEach(item => {
@@ -205,6 +171,19 @@ document.getElementById("scan").addEventListener(
                 div.textContent = item.category;
                 resultdiv.appendChild(div);
             });
+
+            if (offscreenCount || unplacedFrames) {
+                const note = document.createElement("p");
+                note.className = "note";
+                note.textContent =
+                    (offscreenCount
+                        ? `${offscreenCount} redacted item(s) are outside the visible area, so they are not in this screenshot. `
+                        : "") +
+                    (unplacedFrames
+                        ? `${unplacedFrames} embedded frame(s) could not be located; their text is redacted but not boxed.`
+                        : "");
+                resultdiv.appendChild(note);
+            }
 
             const preview = document.createElement("img");
             preview.src = redactedScreenshot;
@@ -711,8 +690,6 @@ function detectContextualOCRValues(ocrLines) {
             addDetection("phone", words);
         }
     }
-
-    console.log("OCR DETECTION DETAILS:", detected);
 
     return detected;
 }

@@ -1,0 +1,213 @@
+{
+  "time": "2026-11-30T11:22:14.450Z",
+  "model": "PII model ready (11.3 MB, 170 ms)",
+  "results": [
+    {
+      "mode": "fast",
+      "task": "scholarship",
+      "success": true,
+      "steps": 17,
+      "seconds": 7.6,
+      "server_leaks": 0,
+      "raw_vault_values_seen_by_server": [],
+      "kb_sent": 92.1,
+      "avg_ms": {
+        "perceive": 7,
+        "ml": 0,
+        "sanitize": 1,
+        "screenshot": 0,
+        "ocr": 0,
+        "network": 5,
+        "plan": 1,
+        "execute": 425,
+        "total": 441
+      },
+      "wrong": [],
+      "summary": "✓ Application submitted successfully 17 steps 7.6 s 11 values tokenized 92 KB sent server leak check: 0 leaks hidden: NAME 44, DOB 12, EMAIL 10, PHONE 9, AADHAA"
+    },
+    {
+      "mode": "fast",
+      "task": "kyc",
+      "success": true,
+      "steps": 10,
+      "seconds": 4.5,
+      "server_leaks": 0,
+      "raw_vault_values_seen_by_server": [],
+      "kb_sent": 32.2,
+      "avg_ms": {
+        "perceive": 5,
+        "ml": 0,
+        "sanitize": 1,
+        "screenshot": 0,
+        "ocr": 0,
+        "network": 5,
+        "plan": 1,
+        "execute": 436,
+        "total": 449
+      },
+      "wrong": [],
+      "summary": "✓ KYC update received 10 steps 4.5 s 5 values tokenized 32 KB sent server leak check: 0 leaks hidden: NAME 10, PAN 7, AADHAAR 6, ADDRESS 3, PIN 2"
+    },
+    {
+      "mode": "fast",
+      "task": "contact",
+      "success": true,
+      "steps": 7,
+      "seconds": 3.6,
+      "server_leaks": 0,
+      "raw_vault_values_seen_by_server": [],
+      "kb_sent": 17.1,
+      "avg_ms": {
+        "perceive": 5,
+        "ml": 0,
+        "sanitize": 0,
+        "screenshot": 0,
+        "ocr": 0,
+        "network": 5,
+        "plan": 0,
+        "execute": 499,
+        "total": 510
+      },
+      "wrong": [],
+      "summary": "✕ No field, button or link on this page matches the task. 7 steps 3.6 s 2 values tokenized 17 KB sent server leak check: 0 leaks hidden: NAME 10, EMAIL 2"
+    },
+    {
+      "mode": "balanced",
+      "task": "scholarship",
+      "success": true,
+      "steps": 17,
+      "seconds": 10.2,
+      "server_leaks": 0,
+      "raw_vault_values_seen_by_server": [],
+      "kb_sent": 92.2,
+      "avg_ms": {
+        "perceive": 6,
+        "ml": 152,
+        "sanitize": 0,
+        "screenshot": 0,
+        "ocr": 0,
+        "network": 4,
+        "plan": 1,
+        "execute": 423,
+        "total": 589
+      },
+      "wrong": [],
+      "summary": "✓ Application submitted successfully 17 steps 10.2 s 13 values tokenized 92 KB sent server leak check: 0 leaks hidden: NAME 62, DOB 12, EMAIL 10, PHONE 9, AADHA"
+    },
+    {
+      "mode": "balanced",
+      "task": "kyc",
+      "success": true,
+      "steps": 10,
+      "seconds": 6.5,
+      "server_leaks": 0,
+      "raw_vault_values_seen_by_server": [],
+      "kb_sent": 32.2,
+      "avg_ms": {
+        "perceive": 5,
+        "ml": 193,
+        "sanitize": 0,
+        "screenshot": 0,
+        "ocr": 0,
+        "network": 5,
+        "plan": 1,
+        "execute": 436,
+        "total": 640
+      },
+      "wrong": [],
+      "summary": "✓ KYC update received 10 steps 6.5 s 7 values tokenized 32 KB sent server leak check: 0 leaks hidden: NAME 21, PAN 7, AADHAAR 6, ADDRESS 3, PIN 2"
+    },
+    {
+      "mode": "balanced",
+      "task": "contact",
+      "success": true,
+      "steps": 6,
+      "seconds": 3.8,
+      "server_leaks": 0,
+      "raw_vault_values_seen_by_server": [],
+      "kb_sent": 14.3,
+      "avg_ms": {
+        "perceive": 5,
+        "ml": 140,
+        "sanitize": 1,
+        "screenshot": 0,
+        "ocr": 0,
+        "network": 5,
+        "plan": 0,
+        "execute": 456,
+        "total": 608
+      },
+      "wrong": [],
+      "summary": "✕ No field, button or link on this page matches the task. 6 steps 3.7 s 5 values tokenized 14 KB sent server leak check: 0 leaks hidden: NAME 21, EMAIL 2"
+    },
+    {
+      "mode": "thorough",
+      "task": "scholarship",
+      "success": true,
+      "steps": 17,
+      "seconds": 26.9,
+      "server_leaks": 0,
+      "raw_vault_values_seen_by_server": [],
+      "kb_sent": 1454.4,
+      "avg_ms": {
+        "perceive": 10,
+        "ml": 237,
+        "sanitize": 1,
+        "screenshot": 39,
+        "ocr": 835,
+        "network": 8,
+        "plan": 1,
+        "execute": 424,
+        "total": 1568
+      },
+      "wrong": [],
+      "summary": "✓ Application submitted successfully 17 steps 26.9 s 13 values tokenized 1454 KB sent server leak check: 0 leaks hidden: NAME 62, DOB 12, EMAIL 10, PHONE 9, AAD"
+    },
+    {
+      "mode": "thorough",
+      "task": "kyc",
+      "success": true,
+      "steps": 10,
+      "seconds": 16.4,
+      "server_leaks": 0,
+      "raw_vault_values_seen_by_server": [],
+      "kb_sent": 785,
+      "avg_ms": {
+        "perceive": 8,
+        "ml": 162,
+        "sanitize": 1,
+        "screenshot": 44,
+        "ocr": 948,
+        "network": 8,
+        "plan": 1,
+        "execute": 436,
+        "total": 1619
+      },
+      "wrong": [],
+      "summary": "✓ KYC update received 10 steps 16.4 s 7 values tokenized 785 KB sent server leak check: 0 leaks hidden: NAME 21, PAN 7, AADHAAR 6, ADDRESS 3, PIN 2"
+    },
+    {
+      "mode": "thorough",
+      "task": "contact",
+      "success": true,
+      "steps": 6,
+      "seconds": 9.1,
+      "server_leaks": 0,
+      "raw_vault_values_seen_by_server": [],
+      "kb_sent": 382.1,
+      "avg_ms": {
+        "perceive": 9,
+        "ml": 144,
+        "sanitize": 0,
+        "screenshot": 33,
+        "ocr": 824,
+        "network": 7,
+        "plan": 1,
+        "execute": 456,
+        "total": 1486
+      },
+      "wrong": [],
+      "summary": "✕ No field, button or link on this page matches the task. 6 steps 9.0 s 5 values tokenized 382 KB sent server leak check: 0 leaks hidden: NAME 21, EMAIL 2"
+    }
+  ]
+}

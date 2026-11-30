@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planner inspector — what the server received</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --ink:#1d2430; --muted:#667085; --line:#e4e7ec; --ok:#067647; --okbg:#ecfdf3; --bad:#b42318; --badbg:#fef3f2; --tok:#5b21b6; --tokbg:#f3e8ff; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.45 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:var(--bg); color:var(--ink); }
+  header { position:sticky; top:0; background:var(--card); border-bottom:1px solid var(--line); padding:14px 24px; display:flex; gap:16px; align-items:center; z-index:2; }
+  header h1 { font-size:17px; margin:0; }
+  header .sub { color:var(--muted); }
+  header .spacer { flex:1; }
+  button { font:inherit; border:1px solid var(--line); background:#fff; border-radius:8px; padding:6px 12px; cursor:pointer; }
+  main { max-width:1150px; margin:0 auto; padding:20px 24px 60px; }
+  .summary { display:flex; gap:12px; margin-bottom:18px; flex-wrap:wrap; }
+  .stat { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 16px; min-width:150px; }
+  .stat b { display:block; font-size:22px; }
+  .stat span { color:var(--muted); font-size:12px; }
+  .entry { background:var(--card); border:1px solid var(--line); border-radius:12px; margin-bottom:14px; overflow:hidden; }
+  .head { display:flex; gap:10px; align-items:center; padding:12px 16px; border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  .pill { border-radius:999px; padding:2px 10px; font-size:12px; font-weight:600; }
+  .ok { background:var(--okbg); color:var(--ok); }
+  .bad { background:var(--badbg); color:var(--bad); }
+  .grey { background:#f2f4f7; color:#344054; }
+  .body { display:grid; grid-template-columns: 1fr 340px; gap:0; }
+  .body > div { padding:12px 16px; min-width:0; }
+  .body > div + div { border-left:1px solid var(--line); }
+  .action { font-family: ui-monospace, Menlo, Consolas, monospace; background:#f8fafc; border:1px solid var(--line); border-radius:8px; padding:8px 10px; white-space:pre-wrap; word-break:break-word; }
+  .reason { color:var(--muted); margin:6px 0 10px; }
+  details { margin-top:8px; }
+  summary { cursor:pointer; color:#344054; font-weight:600; }
+  pre { font:12px/1.45 ui-monospace, Menlo, Consolas, monospace; background:#f8fafc; border:1px solid var(--line); border-radius:8px; padding:10px; max-height:380px; overflow:auto; white-space:pre-wrap; word-break:break-word; }
+  .tok { background:var(--tokbg); color:var(--tok); border-radius:4px; padding:0 2px; }
+  img.shot { width:100%; border:1px solid var(--line); border-radius:8px; }
+  table { border-collapse:collapse; width:100%; font-size:13px; }
+  td { padding:3px 6px; border-bottom:1px solid var(--line); vertical-align:top; }
+  td:first-child { color:var(--muted); width:70px; }
+  .empty { text-align:center; color:var(--muted); padding:60px 0; }
+  @media (max-width: 900px) { .body { grid-template-columns: 1fr; } .body > div + div { border-left:0; border-top:1px solid var(--line); } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Planner inspector</h1>
+  <span class="sub">Everything the server received from the browser. Personal data should only appear as <span class="tok">[TOKENS]</span>.</span>
+  <span class="spacer"></span>
+  <span id="cfg" class="pill grey"></span>
+  <button id="clear">Clear</button>
+</header>
+<main>
+  <div class="summary">
+    <div class="stat"><b id="sReq">0</b><span>requests received</span></div>
+    <div class="stat"><b id="sLeak">0</b><span>raw personal data found</span></div>
+    <div class="stat"><b id="sTok">0</b><span>privacy tokens seen</span></div>
+    <div class="stat"><b id="sMs">–</b><span>average planning time</span></div>
+  </div>
+  <div id="list"><div class="empty">Waiting for the agent… run a task from the extension's side panel.</div></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const highlight = (s) => esc(s).replace(/(\[[A-Z_]+_\d+\]|\{\{vault\.[a-z_]+\}\})/g, '<span class="tok">$1</span>');
+let lastKey = "";
+
+async function refresh() {
+  try {
+    const [log, health] = await Promise.all([
+      fetch("/api/log?full=1").then((r) => r.json()),
+      fetch("/api/health").then((r) => r.json())
+    ]);
+    $("cfg").textContent = `planner: ${health.provider}${health.provider !== "heuristic" ? " · " + health.model : ""}`;
+    const key = log.map((e) => e.time).join();
+    if (key === lastKey) return;
+    lastKey = key;
+
+    $("sReq").textContent = log.length;
+    const leaks = log.reduce((n, e) => n + e.leaks.length, 0);
+    $("sLeak").textContent = leaks;
+    $("sLeak").style.color = leaks ? "var(--bad)" : "var(--ok)";
+    $("sTok").textContent = log.reduce((n, e) => n + e.tokens.pseudonyms + e.tokens.vault_refs, 0);
+    $("sMs").textContent = log.length ? Math.round(log.reduce((n, e) => n + e.plan_ms, 0) / log.length) + " ms" : "–";
+
+    if (!log.length) {
+      $("list").innerHTML = '<div class="empty">Waiting for the agent… run a task from the extension\'s side panel.</div>';
+      return;
+    }
+    $("list").innerHTML = log.map((e) => {
+      const obs = e.observation || {};
+      const leakPill = e.leaks.length
+        ? `<span class="pill bad">${e.leaks.length} possible leak(s): ${esc(e.leaks.map((l) => l.type + " " + l.sample).join(", "))}</span>`
+        : '<span class="pill ok">no raw personal data</span>';
+      return `<div class="entry">
+        <div class="head">
+          <b>Step ${esc(e.step)}</b>
+          <span class="pill grey">${esc(new Date(e.time).toLocaleTimeString())}</span>
+          ${leakPill}
+          <span class="pill grey">${e.tokens.pseudonyms} page tokens · ${e.tokens.vault_refs} vault refs</span>
+          <span class="pill grey">${(e.bytes / 1024).toFixed(1)} KB${e.has_screenshot ? " incl. screenshot" : ""}</span>
+          <span class="pill grey">${esc(e.response.planner)} · ${e.plan_ms} ms</span>
+        </div>
+        <div class="body">
+          <div>
+            <div><b>Task:</b> ${highlight(e.task)}</div>
+            <div style="margin-top:8px"><b>Server's decision</b></div>
+            <div class="action">${highlight(JSON.stringify(e.response.action))}</div>
+            <div class="reason">${highlight(e.response.reasoning || "")}${e.response.warning ? `<br><span style="color:var(--bad)">${esc(e.response.warning)}</span>` : ""}</div>
+            <details><summary>Page text the server saw (${(obs.text || []).length} blocks)</summary>
+              <pre>${highlight((obs.text || []).map((t) => t.text).join("\n"))}</pre></details>
+            <details><summary>Elements (${(obs.elements || []).length})</summary>
+              <pre>${highlight((obs.elements || []).map((x) => `#${x.id} ${x.role}${x.type ? "/" + x.type : ""} "${x.label || x.text || ""}"${x.value ? " = " + x.value : ""}${x.sensitive ? "  [sensitive: " + x.sensitive + "]" : ""}`).join("\n"))}</pre></details>
+            <details><summary>Full request JSON</summary><pre>${highlight(JSON.stringify({ task: e.task, step: e.step, observation: obs, history: e.history }, null, 2))}</pre></details>
+          </div>
+          <div>
+            ${e.screenshot ? `<img class="shot" src="${e.screenshot}" alt="redacted screenshot">` : '<div style="color:var(--muted)">No screenshot sent (Fast/Balanced mode).</div>'}
+            <table style="margin-top:10px">
+              <tr><td>URL</td><td>${highlight(obs.url)}</td></tr>
+              <tr><td>Title</td><td>${highlight(obs.title)}</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>`;
+    }).join("");
+  } catch (err) {
+    $("cfg").textContent = "server not reachable";
+  }
+}
+$("clear").onclick = async () => { await fetch("/api/log/clear", { method: "POST" }); lastKey = ""; refresh(); };
+refresh();
+setInterval(refresh, 1500);
+</script>
+</body>
+</html>

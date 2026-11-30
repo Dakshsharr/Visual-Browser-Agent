@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Apply — Merit Scholarship 2026–27</title><link rel="stylesheet" href="/style.css"></head><body>
+<div class="demo-banner">Demo website for the Privacy Browser Agent project. All names, numbers and organisations are fictional.</div>
+<header class="site"><span class="logo">VidyaSetu Scholarships</span><nav><a href="/">Home</a><a href="/profile">My Profile</a><a href="/apply">Apply</a><a href="/kyc">Bank KYC</a><a href="/contact">Help</a></nav><span class="user">Logged in as Priya Sharma</span></header>
+<main>
+  <div class="card">
+    <h1>Merit Scholarship 2026–27 — Application</h1>
+    <p class="muted">Fields marked <span style="color:#b91c1c">*</span> are mandatory. Your details are verified against your Aadhaar.</p>
+  </div>
+  <div class="success card"><h2>Application submitted successfully</h2>Your reference number is <b class="ref"></b>. You will receive an SMS when it is reviewed.</div>
+  <form class="card" data-demo-form="scholarship" novalidate>
+    <div class="grid">
+      <label class="field">Full Name <span class="req">*</span><input type="text" name="full_name" required></label>
+      <label class="field">Father's Name <span class="req">*</span><input type="text" name="father_name" required></label>
+      <label class="field">Date of Birth <span class="req">*</span><input type="date" name="dob" required></label>
+      <fieldset><legend>Gender <span class="req" style="color:#b91c1c">*</span></legend>
+        <label class="radio"><input type="radio" name="gender" value="Female" required> Female</label>
+        <label class="radio"><input type="radio" name="gender" value="Male"> Male</label>
+        <label class="radio"><input type="radio" name="gender" value="Other"> Other</label>
+      </fieldset>
+      <label class="field">Email Address <span class="req">*</span><input type="email" name="email" required></label>
+      <label class="field">Mobile Number <span class="req">*</span><input type="tel" name="mobile" required></label>
+      <label class="field">Aadhaar Number <span class="req">*</span><input type="text" name="aadhaar" placeholder="XXXX XXXX XXXX" required></label>
+      <label class="field">State <span class="req">*</span>
+        <select name="state" required><option value="">Select state</option><option>Delhi</option><option>Karnataka</option><option>Maharashtra</option><option>Tamil Nadu</option><option>Uttar Pradesh</option><option>West Bengal</option></select></label>
+      <label class="field full">Residential Address <span class="req">*</span><textarea name="address" required></textarea></label>
+      <label class="field">PIN Code <span class="req">*</span><input type="text" name="pincode" required></label>
+      <label class="field">Annual Family Income (Rs.) <span class="req">*</span><input type="number" name="income" required></label>
+      <label class="field">Bank Account Number <span class="req">*</span><input type="text" name="account_number" required></label>
+      <label class="field">IFSC Code <span class="req">*</span><input type="text" name="ifsc" required></label>
+      <label class="check full"><input type="checkbox" name="declaration" required> I declare that the information given above is true and I agree to the scholarship terms.</label>
+    </div>
+    <p class="error"></p>
+    <button class="primary" type="submit">Submit Application</button>
+  </form>
+</main>
+<script src="/form.js"></script>
+</body></html>

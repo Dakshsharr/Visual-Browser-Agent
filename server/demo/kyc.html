@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Re-KYC — Dhanvi Bank</title><link rel="stylesheet" href="/style.css"></head><body>
+<div class="demo-banner">Demo website for the Privacy Browser Agent project. All names, numbers and organisations are fictional.</div>
+<header class="site bank"><span class="logo">Dhanvi Bank (demo)</span><nav><a href="/">Home</a><a href="/profile">My Profile</a><a href="/apply">Apply</a><a href="/kyc">Bank KYC</a><a href="/contact">Help</a></nav><span class="user">Logged in as Priya Sharma</span></header>
+<main>
+  <div class="card">
+    <h1>Periodic KYC Update</h1>
+    <p class="muted">Savings account ending 7890 · Customer since 2021. As per RBI guidelines, please confirm your KYC details.</p>
+  </div>
+  <div class="success card"><h2>KYC update received</h2>Request number <b class="ref"></b>. It will be verified within 2 working days.</div>
+  <form class="card" data-demo-form="kyc" novalidate>
+    <div class="grid">
+      <label class="field">PAN <span class="req">*</span><input type="text" name="pan" required></label>
+      <label class="field">Aadhaar Number <span class="req">*</span><input type="text" name="aadhaar" required></label>
+      <label class="field">Occupation <span class="req">*</span>
+        <select name="occupation" required><option value="">Choose</option><option>Salaried</option><option>Self-employed</option><option>Student</option><option>Homemaker</option><option>Retired</option></select></label>
+      <label class="field">City <span class="req">*</span><input type="text" name="city" required></label>
+      <label class="field full">Current Address <span class="req">*</span><textarea name="address" required></textarea></label>
+      <label class="field">PIN Code <span class="req">*</span><input type="text" name="pincode" required></label>
+      <label class="check full"><input type="checkbox" name="consent" required> I consent to the bank verifying my details with UIDAI and the Income Tax Department.</label>
+    </div>
+    <p class="error"></p>
+    <button class="primary" type="submit">Update KYC</button>
+  </form>
+</main>
+<script src="/form.js"></script>
+</body></html>

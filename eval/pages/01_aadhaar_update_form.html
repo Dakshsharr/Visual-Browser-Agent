@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Aadhaar Details Update - Demo Portal</title>
+<style>body{font-family:Arial;margin:30px} label{display:block;margin-top:10px} table{border-collapse:collapse;margin-top:20px} td{border:1px solid #ccc;padding:6px 10px}</style>
+</head><body>
+<h1>Update Demographic Details</h1>
+<p>Application Reference No: 270342366712 &nbsp; | &nbsp; Submitted on 14-11-2026</p>
+<p>For help call the toll-free helpline 1947 or visit uidai-demo.gov.in/help.</p>
+
+<h2>Current details on record</h2>
+<table>
+  <tr><td>Name</td><td data-pii="NAME">Rohan Kumar Verma</td></tr>
+  <tr><td>Father's Name</td><td data-pii="NAME">Suresh Kumar Verma</td></tr>
+  <tr><td>Date of Birth</td><td data-pii="DOB">12/08/2001</td></tr>
+  <tr><td>Aadhaar Number</td><td data-pii="AADHAAR">7260 1815 9082</td></tr>
+  <tr><td>Address</td><td data-pii="ADDRESS">Flat 304, Shanti Apartments, Sector 21, Dwarka, New Delhi</td></tr>
+  <tr><td>PIN Code</td><td data-pii="PIN_CODE">110075</td></tr>
+  <tr><td>Mobile</td><td data-pii="PHONE">9810234567</td></tr>
+</table>
+
+<h2>Enter new details</h2>
+<form>
+  <label>Full Name <input type="text" name="full-name" data-pii="NAME"></label>
+  <label>Aadhaar Number <input type="text" name="aadhaar-number" data-pii="AADHAAR"></label>
+  <label>Date of Birth <input type="date" name="date-of-birth" data-pii="DOB"></label>
+  <label>Gender
+    <select name="gender" data-pii="GENDER"><option>Male</option><option>Female</option><option>Other</option></select>
+  </label>
+  <label>Mobile Number <input type="tel" name="mobile-number" data-pii="PHONE"></label>
+  <label>Email <input type="email" name="email" data-pii="EMAIL"></label>
+  <label>Address <textarea name="address-line" data-pii="ADDRESS"></textarea></label>
+  <label>PIN Code <input type="text" name="pincode" data-pii="PIN_CODE"></label>
+  <label>Captcha <input type="text" name="captcha" placeholder="Enter the characters shown"></label>
+  <input type="hidden" name="csrf_token" value="a8f3c9d2e1">
+  <button type="submit">Submit Request</button>
+</form>
+<p>Update fee: Rs. 50. Processing usually takes 30 days. Form version 202611.</p>
+</body></html>

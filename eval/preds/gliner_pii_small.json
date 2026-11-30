@@ -1,0 +1,1921 @@
+{
+ "model": "/home/claude/models/knowledgator/gliner-pii-small-v1.0",
+ "onnx": "onnx/model_quint8.onnx",
+ "labels": {
+  "name": "NAME",
+  "name medical professional": "NAME",
+  "dob": "DOB",
+  "email address": "EMAIL",
+  "phone number": "PHONE",
+  "location address": "ADDRESS",
+  "bank account": "BANK_ACCOUNT",
+  "user name": "USERNAME",
+  "password": "PASSWORD",
+  "medical condition": "MEDICAL"
+ },
+ "load_seconds": 0.38385510444641113,
+ "run_seconds": 9.59506893157959,
+ "units": 213,
+ "predictions": [
+  {
+   "page": "01_aadhaar_update_form.html",
+   "unit": 1,
+   "start": 26,
+   "end": 38,
+   "label": "PHONE",
+   "model_label": "phone number",
+   "score": 0.5732,
+   "text": "270342366712"
+  },
+  {
+   "page": "01_aadhaar_update_form.html",
+   "unit": 1,
+   "start": 58,
+   "end": 68,
+   "label": "DOB",
+   "model_label": "dob",
+   "score": 0.3624,
+   "text": "14-11-2026"
+  },
+  {
+   "page": "01_aadhaar_update_form.html",
+   "unit": 2,
+   "start": 51,
+   "end": 61,
+   "label": "USERNAME",
+   "model_label": "user name",
+   "score": 0.5871,
+   "text": "uidai-demo"
+  },
+  {
+   "page": "01_aadhaar_update_form.html",
+   "unit": 2,
+   "start": 37,
+   "end": 41,
+   "label": "USERNAME",
+   "model_label": "user name",
+   "score": 0.5127,
+   "text": "1947"
+  },
+  {
+   "page": "01_aadhaar_update_form.html",
+   "unit": 4,
+   "start": 0,
+   "end": 4,
+   "label": "NAME",
+   "model_label": "name",
+   "score": 0.3854,
+   "text": "Name"
+  },
+  {
+   "page": "01_aadhaar_update_form.html",
+   "unit": 6,
+   "start": 0,
+   "end": 13,
+   "label": "USERNAME",
+   "model_label": "user name",
+   "score": 0.3407,
+   "text": "Father's Name"
+  },
+  {
+   "page": "01_aadhaar_update_form.html",
+   "unit": 9,
+   "start": 0,
+   "end": 10,
+   "label": "DOB",
+   "model_label": "dob",
+   "score": 0.3061,
+   "text": "12/08/2001"
+  },
+  {
+   "page": "01_aadhaar_update_form.html",
+   "unit": 10,
+   "start": 0,
+   "end": 14,
+   "label": "NAME",
+   "model_label": "name",
+   "score": 0.5341,
+   "text": "Aadhaar Number"
+  },
+  {
+   "page": "01_aadhaar_update_form.html",
+   "unit": 11,
+   "start": 0,
+   "end": 14,
+   "label": "PHONE",
+   "model_label": "phone number",
+   "score": 0.7185,
+   "text": "7260 1815 9082"
+  },
+  {
+   "page": "01_aadhaar_update_form.html",
+   "unit": 13,
+   "start": 29,
+   "end": 38,
+   "label": "ADDRESS",
+   "model_label": "location address",
+   "score": 0.7002,
+   "text": "Sector 21"
+  },
+  {
+   "page": "01_aadhaar_update_form.html",
+   "unit": 13,
+   "start": 40,
+   "end": 57,
+   "label": "ADDRESS",
+   "model_label": "location address",
+   "score": 0.5235,
+   "text": "Dwarka, New Delhi"
+  },
+  {
+   "page": "01_aadhaar_update_form.html",
+   "unit": 13,
+   "start": 10,
+   "end": 27,
+   "label": "ADDRESS",
+   "model_label": "location address",
+   "score": 0.4305,
+   "text": "Shanti Apartments"
+  },
+  {
+   "page": "01_aadhaar_update_form.html",
+   "unit": 13,
+   "start": 0,
+   "end": 8,
+   "label": "ADDRESS",
+   "model_label": "location address",
+   "score": 0.3992,
+   "text": "Flat 304"
+  },
+  {
+   "page": "01_aadhaar_update_form.html",
+   "unit": 14,
+   "start": 0,
+   "end": 8,
+   "label": "PASSWORD",
+   "model_label": "password",
+   "score": 0.3272,
+   "text": "PIN Code"
+  },
+  {
+   "page": "01_aadhaar_update_form.html",
+   "unit": 15,
+   "start": 0,
+   "end": 6,
+   "label": "DOB",
+   "model_label": "dob",
+   "score": 0.4573,
+   "text": "110075"
+  },
+  {
+   "page": "01_aadhaar_update_form.html",
+   "unit": 16,
+   "start": 0,
+   "end": 6,
+   "label": "ADDRESS",
+   "model_label": "location address",
+   "score": 0.3795,
+   "text": "Mobile"
+  },
+  {
+   "page": "01_aadhaar_update_form.html",
+   "unit": 17,
+   "start": 0,
+   "end": 10,
+   "label": "PHONE",
+   "model_label": "phone number",
+   "score": 0.8203,
+   "text": "9810234567"
+  },
+  {
+   "page": "01_aadhaar_update_form.html",
+   "unit": 19,
+   "start": 0,
+   "end": 9,
+   "label": "USERNAME",
+   "model_label": "user name",
+   "score": 0.4181,
+   "text": "Full Name"
+  },
+  {
+   "page": "01_aadhaar_update_form.html",
+   "unit": 20,
+   "start": 0,
+   "end": 14,
+   "label": "NAME",
+   "model_label": "name",
+   "score": 0.5341,
+   "text": "Aadhaar Number"
+  },
+  {
+   "page": "01_aadhaar_update_form.html",
+   "unit": 23,
+   "start": 0,
+   "end": 13,
+   "label": "BANK_ACCOUNT",
+   "model_label": "bank account",
+   "score": 0.3153,
+   "text": "Mobile Number"
+  },
+  {
+   "page": "01_aadhaar_update_form.html",
+   "unit": 26,
+   "start": 0,
+   "end": 8,
+   "label": "PASSWORD",
+   "model_label": "password",
+   "score": 0.3272,
+   "text": "PIN Code"
+  },
+  {
+   "page": "01_aadhaar_update_form.html",
+   "unit": 27,
+   "start": 0,
+   "end": 7,
+   "label": "BANK_ACCOUNT",
+   "model_label": "bank account",
+   "score": 0.35,
+   "text": "Captcha"
+  },
+  {
+   "page": "01_aadhaar_update_form.html",
+   "unit": 29,
+   "start": 67,
+   "end": 73,
+   "label": "PASSWORD",
+   "model_label": "password",
+   "score": 0.7966,
+   "text": "202611"
+  },
+  {
+   "page": "02_bank_dashboard.html",
+   "unit": 0,
+   "start": 14,
+   "end": 26,
+   "label": "NAME",
+   "model_label": "name",
+   "score": 0.4077,
+   "text": "Priya Sharma"
+  },
+  {
+   "page": "02_bank_dashboard.html",
+   "unit": 1,
+   "start": 15,
+   "end": 27,
+   "label": "NAME",
+   "model_label": "name",
+   "score": 0.3391,
+   "text": "Priya Sharma"
+  },
+  {
+   "page": "02_bank_dashboard.html",
+   "unit": 2,
+   "start": 15,
+   "end": 29,
+   "label": "PHONE",
+   "model_label": "phone number",
+   "score": 0.5648,
+   "text": "50100234567890"
+  },
+  {
+   "page": "02_bank_dashboard.html",
+   "unit": 3,
+   "start": 5,
+   "end": 16,
+   "label": "PASSWORD",
+   "model_label": "password",
+   "score": 0.487,
+   "text": "HDFC0001234"
+  },
+  {
+   "page": "02_bank_dashboard.html",
+   "unit": 4,
+   "start": 7,
+   "end": 18,
+   "label": "ADDRESS",
+   "model_label": "location address",
+   "score": 0.5887,
+   "text": "Koramangala"
+  },
+  {
+   "page": "02_bank_dashboard.html",
+   "unit": 5,
+   "start": 27,
+   "end": 30,
+   "label": "DOB",
+   "model_label": "dob",
+   "score": 0.3495,
+   "text": "560"
+  },
+  {
+   "page": "02_bank_dashboard.html",
+   "unit": 5,
+   "start": 24,
+   "end": 26,
+   "label": "DOB",
+   "model_label": "dob",
+   "score": 0.324,
+   "text": "24"
+  },
+  {
+   "page": "02_bank_dashboard.html",
+   "unit": 5,
+   "start": 31,
+   "end": 33,
+   "label": "DOB",
+   "model_label": "dob",
+   "score": 0.3134,
+   "text": "75"
+  },
+  {
+   "page": "02_bank_dashboard.html",
+   "unit": 9,
+   "start": 0,
+   "end": 3,
+   "label": "BANK_ACCOUNT",
+   "model_label": "bank account",
+   "score": 0.3817,
+   "text": "UPI"
+  },
+  {
+   "page": "02_bank_dashboard.html",
+   "unit": 10,
+   "start": 0,
+   "end": 6,
+   "label": "BANK_ACCOUNT",
+   "model_label": "bank account",
+   "score": 0.3105,
+   "text": "Amount"
+  },
+  {
+   "page": "02_bank_dashboard.html",
+   "unit": 11,
+   "start": 0,
+   "end": 10,
+   "label": "DOB",
+   "model_label": "dob",
+   "score": 0.643,
+   "text": "15-11-2026"
+  },
+  {
+   "page": "02_bank_dashboard.html",
+   "unit": 12,
+   "start": 7,
+   "end": 12,
+   "label": "USERNAME",
+   "model_label": "user name",
+   "score": 0.5717,
+   "text": "rahul"
+  },
+  {
+   "page": "02_bank_dashboard.html",
+   "unit": 12,
+   "start": 15,
+   "end": 21,
+   "label": "USERNAME",
+   "model_label": "user name",
+   "score": 0.5372,
+   "text": "okaxis"
+  },
+  {
+   "page": "02_bank_dashboard.html",
+   "unit": 12,
+   "start": 13,
+   "end": 15,
+   "label": "USERNAME",
+   "model_label": "user name",
+   "score": 0.4748,
+   "text": "m@"
+  },
+  {
+   "page": "02_bank_dashboard.html",
+   "unit": 13,
+   "start": 0,
+   "end": 12,
+   "label": "PHONE",
+   "model_label": "phone number",
+   "score": 0.8576,
+   "text": "868426846563"
+  },
+  {
+   "page": "02_bank_dashboard.html",
+   "unit": 15,
+   "start": 0,
+   "end": 10,
+   "label": "DOB",
+   "model_label": "dob",
+   "score": 0.6783,
+   "text": "14-11-2026"
+  },
+  {
+   "page": "02_bank_dashboard.html",
+   "unit": 17,
+   "start": 0,
+   "end": 12,
+   "label": "PHONE",
+   "model_label": "phone number",
+   "score": 0.7736,
+   "text": "312233079244"
+  },
+  {
+   "page": "02_bank_dashboard.html",
+   "unit": 19,
+   "start": 0,
+   "end": 10,
+   "label": "DOB",
+   "model_label": "dob",
+   "score": 0.603,
+   "text": "12-11-2026"
+  },
+  {
+   "page": "02_bank_dashboard.html",
+   "unit": 20,
+   "start": 14,
+   "end": 19,
+   "label": "USERNAME",
+   "model_label": "user name",
+   "score": 0.5707,
+   "text": "icici"
+  },
+  {
+   "page": "02_bank_dashboard.html",
+   "unit": 20,
+   "start": 7,
+   "end": 13,
+   "label": "USERNAME",
+   "model_label": "user name",
+   "score": 0.5479,
+   "text": "swiggy"
+  },
+  {
+   "page": "02_bank_dashboard.html",
+   "unit": 21,
+   "start": 0,
+   "end": 12,
+   "label": "PHONE",
+   "model_label": "phone number",
+   "score": 0.8446,
+   "text": "126859952890"
+  },
+  {
+   "page": "02_bank_dashboard.html",
+   "unit": 22,
+   "start": 1,
+   "end": 4,
+   "label": "DOB",
+   "model_label": "dob",
+   "score": 0.4018,
+   "text": "640"
+  },
+  {
+   "page": "02_bank_dashboard.html",
+   "unit": 23,
+   "start": 0,
+   "end": 10,
+   "label": "DOB",
+   "model_label": "dob",
+   "score": 0.6809,
+   "text": "10-11-2026"
+  },
+  {
+   "page": "02_bank_dashboard.html",
+   "unit": 25,
+   "start": 0,
+   "end": 17,
+   "label": "PHONE",
+   "model_label": "phone number",
+   "score": 0.8451,
+   "text": "N2026111012345678"
+  },
+  {
+   "page": "02_bank_dashboard.html",
+   "unit": 27,
+   "start": 0,
+   "end": 10,
+   "label": "DOB",
+   "model_label": "dob",
+   "score": 0.583,
+   "text": "08-11-2026"
+  },
+  {
+   "page": "02_bank_dashboard.html",
+   "unit": 28,
+   "start": 33,
+   "end": 43,
+   "label": "PHONE",
+   "model_label": "phone number",
+   "score": 0.6449,
+   "text": "7012345678"
+  },
+  {
+   "page": "02_bank_dashboard.html",
+   "unit": 28,
+   "start": 17,
+   "end": 23,
+   "label": "BANK_ACCOUNT",
+   "model_label": "bank account",
+   "score": 0.3216,
+   "text": "BESCOM"
+  },
+  {
+   "page": "02_bank_dashboard.html",
+   "unit": 29,
+   "start": 0,
+   "end": 12,
+   "label": "PHONE",
+   "model_label": "phone number",
+   "score": 0.7501,
+   "text": "886666176031"
+  },
+  {
+   "page": "02_bank_dashboard.html",
+   "unit": 32,
+   "start": 8,
+   "end": 22,
+   "label": "PHONE",
+   "model_label": "phone number",
+   "score": 0.8141,
+   "text": "+91-9845012345"
+  },
+  {
+   "page": "02_bank_dashboard.html",
+   "unit": 34,
+   "start": 15,
+   "end": 28,
+   "label": "PHONE",
+   "model_label": "phone number",
+   "score": 0.87,
+   "text": "1800 202 6161"
+  },
+  {
+   "page": "02_bank_dashboard.html",
+   "unit": 34,
+   "start": 54,
+   "end": 60,
+   "label": "BANK_ACCOUNT",
+   "model_label": "bank account",
+   "score": 0.6633,
+   "text": "001234"
+  },
+  {
+   "page": "02_bank_dashboard.html",
+   "unit": 34,
+   "start": 67,
+   "end": 76,
+   "label": "PASSWORD",
+   "model_label": "password",
+   "score": 0.5549,
+   "text": "560240012"
+  },
+  {
+   "page": "03_student_records.html",
+   "unit": 1,
+   "start": 12,
+   "end": 25,
+   "label": "PASSWORD",
+   "model_label": "password",
+   "score": 0.5398,
+   "text": "CS501 \u00a0 Batch"
+  },
+  {
+   "page": "03_student_records.html",
+   "unit": 1,
+   "start": 26,
+   "end": 35,
+   "label": "DOB",
+   "model_label": "dob",
+   "score": 0.523,
+   "text": "2023-2027"
+  },
+  {
+   "page": "03_student_records.html",
+   "unit": 1,
+   "start": 54,
+   "end": 55,
+   "label": "DOB",
+   "model_label": "dob",
+   "score": 0.3802,
+   "text": "4"
+  },
+  {
+   "page": "03_student_records.html",
+   "unit": 2,
+   "start": 0,
+   "end": 7,
+   "label": "NAME",
+   "model_label": "name medical professional",
+   "score": 0.33,
+   "text": "Roll No"
+  },
+  {
+   "page": "03_student_records.html",
+   "unit": 3,
+   "start": 0,
+   "end": 12,
+   "label": "NAME",
+   "model_label": "name",
+   "score": 0.4075,
+   "text": "Student Name"
+  },
+  {
+   "page": "03_student_records.html",
+   "unit": 7,
+   "start": 0,
+   "end": 5,
+   "label": "ADDRESS",
+   "model_label": "location address",
+   "score": 0.4043,
+   "text": "Marks"
+  },
+  {
+   "page": "03_student_records.html",
+   "unit": 8,
+   "start": 0,
+   "end": 9,
+   "label": "PHONE",
+   "model_label": "phone number",
+   "score": 0.4287,
+   "text": "23CSE1042"
+  },
+  {
+   "page": "03_student_records.html",
+   "unit": 9,
+   "start": 0,
+   "end": 11,
+   "label": "NAME",
+   "model_label": "name",
+   "score": 0.3904,
+   "text": "Ananya Iyer"
+  },
+  {
+   "page": "03_student_records.html",
+   "unit": 10,
+   "start": 0,
+   "end": 6,
+   "label": "NAME",
+   "model_label": "name",
+   "score": 0.5054,
+   "text": "ananya"
+  },
+  {
+   "page": "03_student_records.html",
+   "unit": 10,
+   "start": 7,
+   "end": 11,
+   "label": "NAME",
+   "model_label": "name",
+   "score": 0.4192,
+   "text": "iyer"
+  },
+  {
+   "page": "03_student_records.html",
+   "unit": 11,
+   "start": 0,
+   "end": 10,
+   "label": "PHONE",
+   "model_label": "phone number",
+   "score": 0.7494,
+   "text": "9845098450"
+  },
+  {
+   "page": "03_student_records.html",
+   "unit": 12,
+   "start": 0,
+   "end": 10,
+   "label": "DOB",
+   "model_label": "dob",
+   "score": 0.4779,
+   "text": "03-04-2005"
+  },
+  {
+   "page": "03_student_records.html",
+   "unit": 13,
+   "start": 0,
+   "end": 3,
+   "label": "ADDRESS",
+   "model_label": "location address",
+   "score": 0.4589,
+   "text": "482"
+  },
+  {
+   "page": "03_student_records.html",
+   "unit": 14,
+   "start": 0,
+   "end": 9,
+   "label": "PHONE",
+   "model_label": "phone number",
+   "score": 0.5336,
+   "text": "23CSE1043"
+  },
+  {
+   "page": "03_student_records.html",
+   "unit": 16,
+   "start": 0,
+   "end": 8,
+   "label": "NAME",
+   "model_label": "name",
+   "score": 0.434,
+   "text": "faizan.m"
+  },
+  {
+   "page": "03_student_records.html",
+   "unit": 17,
+   "start": 0,
+   "end": 10,
+   "label": "PHONE",
+   "model_label": "phone number",
+   "score": 0.6709,
+   "text": "7012398765"
+  },
+  {
+   "page": "03_student_records.html",
+   "unit": 18,
+   "start": 0,
+   "end": 10,
+   "label": "DOB",
+   "model_label": "dob",
+   "score": 0.5374,
+   "text": "21-09-2004"
+  },
+  {
+   "page": "03_student_records.html",
+   "unit": 19,
+   "start": 0,
+   "end": 3,
+   "label": "DOB",
+   "model_label": "dob",
+   "score": 0.5531,
+   "text": "455"
+  },
+  {
+   "page": "03_student_records.html",
+   "unit": 20,
+   "start": 0,
+   "end": 9,
+   "label": "PHONE",
+   "model_label": "phone number",
+   "score": 0.5475,
+   "text": "23CSE1044"
+  },
+  {
+   "page": "03_student_records.html",
+   "unit": 21,
+   "start": 0,
+   "end": 11,
+   "label": "NAME",
+   "model_label": "name",
+   "score": 0.3459,
+   "text": "Kavya Reddy"
+  },
+  {
+   "page": "03_student_records.html",
+   "unit": 22,
+   "start": 0,
+   "end": 5,
+   "label": "NAME",
+   "model_label": "name",
+   "score": 0.5411,
+   "text": "kavya"
+  },
+  {
+   "page": "03_student_records.html",
+   "unit": 23,
+   "start": 0,
+   "end": 10,
+   "label": "PHONE",
+   "model_label": "phone number",
+   "score": 0.6291,
+   "text": "8123456789"
+  },
+  {
+   "page": "03_student_records.html",
+   "unit": 24,
+   "start": 0,
+   "end": 10,
+   "label": "DOB",
+   "model_label": "dob",
+   "score": 0.4446,
+   "text": "11-01-2005"
+  },
+  {
+   "page": "03_student_records.html",
+   "unit": 25,
+   "start": 0,
+   "end": 3,
+   "label": "ADDRESS",
+   "model_label": "location address",
+   "score": 0.6144,
+   "text": "497"
+  },
+  {
+   "page": "03_student_records.html",
+   "unit": 26,
+   "start": 0,
+   "end": 9,
+   "label": "PHONE",
+   "model_label": "phone number",
+   "score": 0.568,
+   "text": "23CSE1045"
+  },
+  {
+   "page": "03_student_records.html",
+   "unit": 28,
+   "start": 0,
+   "end": 5,
+   "label": "NAME",
+   "model_label": "name",
+   "score": 0.5037,
+   "text": "arjun"
+  },
+  {
+   "page": "03_student_records.html",
+   "unit": 28,
+   "start": 6,
+   "end": 11,
+   "label": "NAME",
+   "model_label": "name",
+   "score": 0.3221,
+   "text": "singh"
+  },
+  {
+   "page": "03_student_records.html",
+   "unit": 29,
+   "start": 0,
+   "end": 10,
+   "label": "PHONE",
+   "model_label": "phone number",
+   "score": 0.715,
+   "text": "6301234567"
+  },
+  {
+   "page": "03_student_records.html",
+   "unit": 30,
+   "start": 0,
+   "end": 10,
+   "label": "DOB",
+   "model_label": "dob",
+   "score": 0.5378,
+   "text": "30-06-2004"
+  },
+  {
+   "page": "03_student_records.html",
+   "unit": 31,
+   "start": 0,
+   "end": 3,
+   "label": "ADDRESS",
+   "model_label": "location address",
+   "score": 0.6824,
+   "text": "421"
+  },
+  {
+   "page": "03_student_records.html",
+   "unit": 32,
+   "start": 19,
+   "end": 33,
+   "label": "NAME",
+   "model_label": "name",
+   "score": 0.474,
+   "text": "Dr. Meera Nair"
+  },
+  {
+   "page": "03_student_records.html",
+   "unit": 32,
+   "start": 36,
+   "end": 46,
+   "label": "NAME",
+   "model_label": "name",
+   "score": 0.3518,
+   "text": "meera.nair"
+  },
+  {
+   "page": "03_student_records.html",
+   "unit": 33,
+   "start": 10,
+   "end": 17,
+   "label": "ADDRESS",
+   "model_label": "location address",
+   "score": 0.5658,
+   "text": "Block C"
+  },
+  {
+   "page": "03_student_records.html",
+   "unit": 33,
+   "start": 29,
+   "end": 38,
+   "label": "PHONE",
+   "model_label": "phone number",
+   "score": 0.4864,
+   "text": "1400-1600"
+  },
+  {
+   "page": "03_student_records.html",
+   "unit": 33,
+   "start": 0,
+   "end": 8,
+   "label": "ADDRESS",
+   "model_label": "location address",
+   "score": 0.4249,
+   "text": "Room 302"
+  },
+  {
+   "page": "04_ecommerce_order.html",
+   "unit": 0,
+   "start": 7,
+   "end": 26,
+   "label": "PHONE",
+   "model_label": "phone number",
+   "score": 0.7136,
+   "text": "402-7781234-5590123"
+  },
+  {
+   "page": "04_ecommerce_order.html",
+   "unit": 1,
+   "start": 63,
+   "end": 79,
+   "label": "PASSWORD",
+   "model_label": "password",
+   "score": 0.6479,
+   "text": "INV2026110900871"
+  },
+  {
+   "page": "04_ecommerce_order.html",
+   "unit": 1,
+   "start": 40,
+   "end": 52,
+   "label": "PASSWORD",
+   "model_label": "password",
+   "score": 0.5482,
+   "text": "123456789012"
+  },
+  {
+   "page": "04_ecommerce_order.html",
+   "unit": 3,
+   "start": 20,
+   "end": 26,
+   "label": "PASSWORD",
+   "model_label": "password",
+   "score": 0.6062,
+   "text": "450128"
+  },
+  {
+   "page": "04_ecommerce_order.html",
+   "unit": 4,
+   "start": 10,
+   "end": 16,
+   "label": "BANK_ACCOUNT",
+   "model_label": "bank account",
+   "score": 0.5062,
+   "text": "7-in-1"
+  },
+  {
+   "page": "04_ecommerce_order.html",
+   "unit": 4,
+   "start": 0,
+   "end": 5,
+   "label": "BANK_ACCOUNT",
+   "model_label": "bank account",
+   "score": 0.3616,
+   "text": "USB-C"
+  },
+  {
+   "page": "04_ecommerce_order.html",
+   "unit": 4,
+   "start": 22,
+   "end": 28,
+   "label": "PASSWORD",
+   "model_label": "password",
+   "score": 0.3574,
+   "text": "450377"
+  },
+  {
+   "page": "04_ecommerce_order.html",
+   "unit": 6,
+   "start": 41,
+   "end": 45,
+   "label": "ADDRESS",
+   "model_label": "location address",
+   "score": 0.5313,
+   "text": "4242"
+  },
+  {
+   "page": "04_ecommerce_order.html",
+   "unit": 8,
+   "start": 0,
+   "end": 7,
+   "label": "USERNAME",
+   "model_label": "user name",
+   "score": 0.4263,
+   "text": "Karthik"
+  },
+  {
+   "page": "04_ecommerce_order.html",
+   "unit": 9,
+   "start": 32,
+   "end": 59,
+   "label": "ADDRESS",
+   "model_label": "location address",
+   "score": 0.4219,
+   "text": "Bengaluru, Karnataka 560038"
+  },
+  {
+   "page": "04_ecommerce_order.html",
+   "unit": 9,
+   "start": 19,
+   "end": 30,
+   "label": "ADDRESS",
+   "model_label": "location address",
+   "score": 0.3476,
+   "text": "Indiranagar"
+  },
+  {
+   "page": "04_ecommerce_order.html",
+   "unit": 10,
+   "start": 7,
+   "end": 17,
+   "label": "PHONE",
+   "model_label": "phone number",
+   "score": 0.8169,
+   "text": "9886012345"
+  },
+  {
+   "page": "04_ecommerce_order.html",
+   "unit": 12,
+   "start": 71,
+   "end": 85,
+   "label": "PHONE",
+   "model_label": "phone number",
+   "score": 0.9115,
+   "text": "1800 3000 9009"
+  },
+  {
+   "page": "04_ecommerce_order.html",
+   "unit": 12,
+   "start": 52,
+   "end": 58,
+   "label": "BANK_ACCOUNT",
+   "model_label": "bank account",
+   "score": 0.6081,
+   "text": "100245"
+  },
+  {
+   "page": "05_login.html",
+   "unit": 1,
+   "start": 0,
+   "end": 8,
+   "label": "USERNAME",
+   "model_label": "user name",
+   "score": 0.4469,
+   "text": "Username"
+  },
+  {
+   "page": "05_login.html",
+   "unit": 6,
+   "start": 44,
+   "end": 58,
+   "label": "PASSWORD",
+   "model_label": "password",
+   "score": 0.7326,
+   "text": "extension 4402"
+  },
+  {
+   "page": "05_login.html",
+   "unit": 7,
+   "start": 13,
+   "end": 17,
+   "label": "DOB",
+   "model_label": "dob",
+   "score": 0.3799,
+   "text": "2026"
+  },
+  {
+   "page": "06_checkout_payment.html",
+   "unit": 1,
+   "start": 38,
+   "end": 52,
+   "label": "PHONE",
+   "model_label": "phone number",
+   "score": 0.4737,
+   "text": "20261117004512"
+  },
+  {
+   "page": "06_checkout_payment.html",
+   "unit": 2,
+   "start": 0,
+   "end": 4,
+   "label": "NAME",
+   "model_label": "name",
+   "score": 0.3498,
+   "text": "Name"
+  },
+  {
+   "page": "06_checkout_payment.html",
+   "unit": 4,
+   "start": 8,
+   "end": 13,
+   "label": "NAME",
+   "model_label": "name medical professional",
+   "score": 0.4317,
+   "text": "MM/YY"
+  },
+  {
+   "page": "06_checkout_payment.html",
+   "unit": 8,
+   "start": 6,
+   "end": 25,
+   "label": "PHONE",
+   "model_label": "phone number",
+   "score": 0.7154,
+   "text": "4111 1111 1111 1111"
+  },
+  {
+   "page": "06_checkout_payment.html",
+   "unit": 8,
+   "start": 27,
+   "end": 31,
+   "label": "BANK_ACCOUNT",
+   "model_label": "bank account",
+   "score": 0.5107,
+   "text": "Visa"
+  },
+  {
+   "page": "06_checkout_payment.html",
+   "unit": 10,
+   "start": 17,
+   "end": 47,
+   "label": "ADDRESS",
+   "model_label": "location address",
+   "score": 0.7404,
+   "text": "22 Park Street, Kolkata 700016"
+  },
+  {
+   "page": "06_checkout_payment.html",
+   "unit": 11,
+   "start": 16,
+   "end": 31,
+   "label": "PASSWORD",
+   "model_label": "password",
+   "score": 0.7886,
+   "text": "29ABCDE1234F1Z5"
+  },
+  {
+   "page": "07_hospital_record.html",
+   "unit": 1,
+   "start": 32,
+   "end": 46,
+   "label": "PASSWORD",
+   "model_label": "password",
+   "score": 0.8088,
+   "text": "ADM-2026-00451"
+  },
+  {
+   "page": "07_hospital_record.html",
+   "unit": 1,
+   "start": 0,
+   "end": 4,
+   "label": "NAME",
+   "model_label": "name",
+   "score": 0.3797,
+   "text": "Ward"
+  },
+  {
+   "page": "07_hospital_record.html",
+   "unit": 5,
+   "start": 0,
+   "end": 10,
+   "label": "DOB",
+   "model_label": "dob",
+   "score": 0.3157,
+   "text": "05/02/1958"
+  },
+  {
+   "page": "07_hospital_record.html",
+   "unit": 6,
+   "start": 0,
+   "end": 11,
+   "label": "MEDICAL",
+   "model_label": "medical condition",
+   "score": 0.31,
+   "text": "ABHA Number"
+  },
+  {
+   "page": "07_hospital_record.html",
+   "unit": 7,
+   "start": 0,
+   "end": 17,
+   "label": "PHONE",
+   "model_label": "phone number",
+   "score": 0.7923,
+   "text": "91-4527-6018-9556"
+  },
+  {
+   "page": "07_hospital_record.html",
+   "unit": 10,
+   "start": 0,
+   "end": 9,
+   "label": "MEDICAL",
+   "model_label": "medical condition",
+   "score": 0.3255,
+   "text": "Diagnosis"
+  },
+  {
+   "page": "07_hospital_record.html",
+   "unit": 11,
+   "start": 30,
+   "end": 50,
+   "label": "MEDICAL",
+   "model_label": "medical condition",
+   "score": 0.7315,
+   "text": "diabetic nephropathy"
+  },
+  {
+   "page": "07_hospital_record.html",
+   "unit": 11,
+   "start": 0,
+   "end": 24,
+   "label": "MEDICAL",
+   "model_label": "medical condition",
+   "score": 0.5648,
+   "text": "Type 2 diabetes mellitus"
+  },
+  {
+   "page": "07_hospital_record.html",
+   "unit": 13,
+   "start": 0,
+   "end": 10,
+   "label": "PHONE",
+   "model_label": "phone number",
+   "score": 0.7257,
+   "text": "9444012345"
+  },
+  {
+   "page": "07_hospital_record.html",
+   "unit": 14,
+   "start": 0,
+   "end": 12,
+   "label": "NAME",
+   "model_label": "name medical professional",
+   "score": 0.324,
+   "text": "Prescription"
+  },
+  {
+   "page": "07_hospital_record.html",
+   "unit": 16,
+   "start": 0,
+   "end": 11,
+   "label": "USERNAME",
+   "model_label": "user name",
+   "score": 0.4901,
+   "text": "Telmisartan"
+  },
+  {
+   "page": "07_hospital_record.html",
+   "unit": 17,
+   "start": 15,
+   "end": 25,
+   "label": "DOB",
+   "model_label": "dob",
+   "score": 0.7589,
+   "text": "01-12-2026"
+  },
+  {
+   "page": "07_hospital_record.html",
+   "unit": 17,
+   "start": 38,
+   "end": 47,
+   "label": "PHONE",
+   "model_label": "phone number",
+   "score": 0.5311,
+   "text": "0900-1300"
+  },
+  {
+   "page": "07_hospital_record.html",
+   "unit": 17,
+   "start": 66,
+   "end": 67,
+   "label": "BANK_ACCOUNT",
+   "model_label": "bank account",
+   "score": 0.3138,
+   "text": "3"
+  },
+  {
+   "page": "07_hospital_record.html",
+   "unit": 18,
+   "start": 36,
+   "end": 50,
+   "label": "BANK_ACCOUNT",
+   "model_label": "bank account",
+   "score": 0.3802,
+   "text": "Reg. No. 74512"
+  },
+  {
+   "page": "08_scholarship_application.html",
+   "unit": 1,
+   "start": 25,
+   "end": 37,
+   "label": "PASSWORD",
+   "model_label": "password",
+   "score": 0.8658,
+   "text": "MH/0045781 \u00b7"
+  },
+  {
+   "page": "08_scholarship_application.html",
+   "unit": 1,
+   "start": 16,
+   "end": 25,
+   "label": "PASSWORD",
+   "model_label": "password",
+   "score": 0.5008,
+   "text": "SCH/2026/"
+  },
+  {
+   "page": "08_scholarship_application.html",
+   "unit": 1,
+   "start": 52,
+   "end": 59,
+   "label": "DOB",
+   "model_label": "dob",
+   "score": 0.4391,
+   "text": "2026-27"
+  },
+  {
+   "page": "08_scholarship_application.html",
+   "unit": 2,
+   "start": 0,
+   "end": 12,
+   "label": "NAME",
+   "model_label": "name",
+   "score": 0.4075,
+   "text": "Student Name"
+  },
+  {
+   "page": "08_scholarship_application.html",
+   "unit": 4,
+   "start": 0,
+   "end": 6,
+   "label": "USERNAME",
+   "model_label": "user name",
+   "score": 0.3351,
+   "text": "Mother"
+  },
+  {
+   "page": "08_scholarship_application.html",
+   "unit": 6,
+   "start": 0,
+   "end": 10,
+   "label": "NAME",
+   "model_label": "name",
+   "score": 0.4294,
+   "text": "Aadhaar No"
+  },
+  {
+   "page": "08_scholarship_application.html",
+   "unit": 7,
+   "start": 0,
+   "end": 14,
+   "label": "PHONE",
+   "model_label": "phone number",
+   "score": 0.6359,
+   "text": "5518 1909 3782"
+  },
+  {
+   "page": "08_scholarship_application.html",
+   "unit": 9,
+   "start": 0,
+   "end": 12,
+   "label": "PHONE",
+   "model_label": "phone number",
+   "score": 0.6671,
+   "text": "671177774121"
+  },
+  {
+   "page": "08_scholarship_application.html",
+   "unit": 10,
+   "start": 7,
+   "end": 13,
+   "label": "USERNAME",
+   "model_label": "user name",
+   "score": 0.4529,
+   "text": "Parent"
+  },
+  {
+   "page": "08_scholarship_application.html",
+   "unit": 11,
+   "start": 0,
+   "end": 10,
+   "label": "PASSWORD",
+   "model_label": "password",
+   "score": 0.6665,
+   "text": "BXTPP4821K"
+  },
+  {
+   "page": "08_scholarship_application.html",
+   "unit": 14,
+   "start": 0,
+   "end": 15,
+   "label": "BANK_ACCOUNT",
+   "model_label": "bank account",
+   "score": 0.3745,
+   "text": "Bank Account No"
+  },
+  {
+   "page": "08_scholarship_application.html",
+   "unit": 15,
+   "start": 0,
+   "end": 11,
+   "label": "PHONE",
+   "model_label": "phone number",
+   "score": 0.7426,
+   "text": "32145678901"
+  },
+  {
+   "page": "08_scholarship_application.html",
+   "unit": 17,
+   "start": 0,
+   "end": 11,
+   "label": "PASSWORD",
+   "model_label": "password",
+   "score": 0.5321,
+   "text": "SBIN0004567"
+  },
+  {
+   "page": "08_scholarship_application.html",
+   "unit": 18,
+   "start": 0,
+   "end": 8,
+   "label": "ADDRESS",
+   "model_label": "location address",
+   "score": 0.377,
+   "text": "District"
+  },
+  {
+   "page": "08_scholarship_application.html",
+   "unit": 19,
+   "start": 0,
+   "end": 8,
+   "label": "ADDRESS",
+   "model_label": "location address",
+   "score": 0.5593,
+   "text": "Kolhapur"
+  },
+  {
+   "page": "08_scholarship_application.html",
+   "unit": 20,
+   "start": 5,
+   "end": 12,
+   "label": "BANK_ACCOUNT",
+   "model_label": "bank account",
+   "score": 0.3352,
+   "text": "details"
+  },
+  {
+   "page": "08_scholarship_application.html",
+   "unit": 21,
+   "start": 68,
+   "end": 74,
+   "label": "BANK_ACCOUNT",
+   "model_label": "bank account",
+   "score": 0.5343,
+   "text": "410023"
+  },
+  {
+   "page": "09_news_article.html",
+   "unit": 1,
+   "start": 0,
+   "end": 9,
+   "label": "ADDRESS",
+   "model_label": "location address",
+   "score": 0.6784,
+   "text": "New Delhi"
+  },
+  {
+   "page": "09_news_article.html",
+   "unit": 1,
+   "start": 11,
+   "end": 27,
+   "label": "DOB",
+   "model_label": "dob",
+   "score": 0.391,
+   "text": "17 November 2026"
+  },
+  {
+   "page": "09_news_article.html",
+   "unit": 2,
+   "start": 103,
+   "end": 107,
+   "label": "DOB",
+   "model_label": "dob",
+   "score": 0.3713,
+   "text": "1952"
+  },
+  {
+   "page": "09_news_article.html",
+   "unit": 3,
+   "start": 208,
+   "end": 217,
+   "label": "BANK_ACCOUNT",
+   "model_label": "bank account",
+   "score": 0.6707,
+   "text": "BharatNet"
+  },
+  {
+   "page": "09_news_article.html",
+   "unit": 3,
+   "start": 102,
+   "end": 108,
+   "label": "PHONE",
+   "model_label": "phone number",
+   "score": 0.4622,
+   "text": "812345"
+  },
+  {
+   "page": "09_news_article.html",
+   "unit": 3,
+   "start": 72,
+   "end": 79,
+   "label": "DOB",
+   "model_label": "dob",
+   "score": 0.3284,
+   "text": "October"
+  },
+  {
+   "page": "09_news_article.html",
+   "unit": 4,
+   "start": 22,
+   "end": 40,
+   "label": "PASSWORD",
+   "model_label": "password",
+   "score": 0.7096,
+   "text": "ISBN 9788123456789"
+  },
+  {
+   "page": "09_news_article.html",
+   "unit": 4,
+   "start": 104,
+   "end": 118,
+   "label": "PHONE",
+   "model_label": "phone number",
+   "score": 0.5543,
+   "text": "4567 8901 2345"
+  },
+  {
+   "page": "09_news_article.html",
+   "unit": 5,
+   "start": 61,
+   "end": 66,
+   "label": "PHONE",
+   "model_label": "phone number",
+   "score": 0.6367,
+   "text": "14567"
+  },
+  {
+   "page": "09_news_article.html",
+   "unit": 5,
+   "start": 44,
+   "end": 56,
+   "label": "PHONE",
+   "model_label": "phone number",
+   "score": 0.5871,
+   "text": "1800 11 4000"
+  },
+  {
+   "page": "09_news_article.html",
+   "unit": 6,
+   "start": 12,
+   "end": 21,
+   "label": "NAME",
+   "model_label": "name",
+   "score": 0.3749,
+   "text": "Aditi Rao"
+  },
+  {
+   "page": "10_profile_settings.html",
+   "unit": 1,
+   "start": 0,
+   "end": 10,
+   "label": "NAME",
+   "model_label": "name",
+   "score": 0.4491,
+   "text": "First name"
+  },
+  {
+   "page": "10_profile_settings.html",
+   "unit": 2,
+   "start": 0,
+   "end": 9,
+   "label": "NAME",
+   "model_label": "name",
+   "score": 0.4155,
+   "text": "Last name"
+  },
+  {
+   "page": "10_profile_settings.html",
+   "unit": 6,
+   "start": 0,
+   "end": 12,
+   "label": "ADDRESS",
+   "model_label": "location address",
+   "score": 0.4477,
+   "text": "Home address"
+  },
+  {
+   "page": "10_profile_settings.html",
+   "unit": 8,
+   "start": 0,
+   "end": 5,
+   "label": "MEDICAL",
+   "model_label": "medical condition",
+   "score": 0.3506,
+   "text": "Theme"
+  },
+  {
+   "page": "10_profile_settings.html",
+   "unit": 13,
+   "start": 64,
+   "end": 75,
+   "label": "PHONE",
+   "model_label": "phone number",
+   "score": 0.8978,
+   "text": "98110 45678"
+  },
+  {
+   "page": "10_profile_settings.html",
+   "unit": 13,
+   "start": 100,
+   "end": 113,
+   "label": "USERNAME",
+   "model_label": "user name",
+   "score": 0.4194,
+   "text": "vikramdesigns"
+  },
+  {
+   "page": "10_profile_settings.html",
+   "unit": 13,
+   "start": 26,
+   "end": 31,
+   "label": "ADDRESS",
+   "model_label": "location address",
+   "score": 0.3449,
+   "text": "Delhi"
+  },
+  {
+   "page": "10_profile_settings.html",
+   "unit": 14,
+   "start": 36,
+   "end": 40,
+   "label": "PHONE",
+   "model_label": "phone number",
+   "score": 0.6032,
+   "text": "3456"
+  },
+  {
+   "page": "10_profile_settings.html",
+   "unit": 14,
+   "start": 20,
+   "end": 23,
+   "label": "DOB",
+   "model_label": "dob",
+   "score": 0.4132,
+   "text": "128"
+  },
+  {
+   "page": "10_profile_settings.html",
+   "unit": 14,
+   "start": 13,
+   "end": 17,
+   "label": "DOB",
+   "model_label": "dob",
+   "score": 0.3638,
+   "text": "2019"
+  },
+  {
+   "page": "11_job_application.html",
+   "unit": 0,
+   "start": 44,
+   "end": 50,
+   "label": "PASSWORD",
+   "model_label": "password",
+   "score": 0.4715,
+   "text": "784512"
+  },
+  {
+   "page": "11_job_application.html",
+   "unit": 1,
+   "start": 5,
+   "end": 19,
+   "label": "NAME",
+   "model_label": "name medical professional",
+   "score": 0.3979,
+   "text": "Hiring Manager"
+  },
+  {
+   "page": "11_job_application.html",
+   "unit": 2,
+   "start": 177,
+   "end": 186,
+   "label": "PASSWORD",
+   "model_label": "password",
+   "score": 0.7136,
+   "text": "ITA-20419"
+  },
+  {
+   "page": "11_job_application.html",
+   "unit": 3,
+   "start": 113,
+   "end": 128,
+   "label": "PHONE",
+   "model_label": "phone number",
+   "score": 0.7985,
+   "text": "+91 99230 11223"
+  },
+  {
+   "page": "11_job_application.html",
+   "unit": 3,
+   "start": 10,
+   "end": 35,
+   "label": "ADDRESS",
+   "model_label": "location address",
+   "score": 0.7066,
+   "text": "7 Baner Road, Pune 411045"
+  },
+  {
+   "page": "11_job_application.html",
+   "unit": 4,
+   "start": 39,
+   "end": 49,
+   "label": "PASSWORD",
+   "model_label": "password",
+   "score": 0.6092,
+   "text": "AKJPJ7765Q"
+  },
+  {
+   "page": "11_job_application.html",
+   "unit": 4,
+   "start": 76,
+   "end": 84,
+   "label": "PASSWORD",
+   "model_label": "password",
+   "score": 0.6082,
+   "text": "K8834521"
+  },
+  {
+   "page": "11_job_application.html",
+   "unit": 5,
+   "start": 88,
+   "end": 95,
+   "label": "MEDICAL",
+   "model_label": "medical condition",
+   "score": 0.3535,
+   "text": "2000000"
+  },
+  {
+   "page": "11_job_application.html",
+   "unit": 6,
+   "start": 0,
+   "end": 7,
+   "label": "ADDRESS",
+   "model_label": "location address",
+   "score": 0.5468,
+   "text": "Regards"
+  },
+  {
+   "page": "12_support_chat.html",
+   "unit": 0,
+   "start": 7,
+   "end": 22,
+   "label": "PASSWORD",
+   "model_label": "password",
+   "score": 0.6979,
+   "text": "#TK-2026-118742"
+  },
+  {
+   "page": "12_support_chat.html",
+   "unit": 0,
+   "start": 0,
+   "end": 6,
+   "label": "PASSWORD",
+   "model_label": "password",
+   "score": 0.3312,
+   "text": "Ticket"
+  },
+  {
+   "page": "12_support_chat.html",
+   "unit": 1,
+   "start": 7,
+   "end": 17,
+   "label": "DOB",
+   "model_label": "dob",
+   "score": 0.6728,
+   "text": "16-11-2026"
+  },
+  {
+   "page": "12_support_chat.html",
+   "unit": 1,
+   "start": 43,
+   "end": 50,
+   "label": "ADDRESS",
+   "model_label": "location address",
+   "score": 0.3852,
+   "text": "Queue 3"
+  },
+  {
+   "page": "12_support_chat.html",
+   "unit": 1,
+   "start": 18,
+   "end": 20,
+   "label": "DOB",
+   "model_label": "dob",
+   "score": 0.3066,
+   "text": "22"
+  },
+  {
+   "page": "12_support_chat.html",
+   "unit": 3,
+   "start": 16,
+   "end": 26,
+   "label": "PHONE",
+   "model_label": "phone number",
+   "score": 0.6845,
+   "text": "7709123456"
+  },
+  {
+   "page": "12_support_chat.html",
+   "unit": 4,
+   "start": 35,
+   "end": 42,
+   "label": "USERNAME",
+   "model_label": "user name",
+   "score": 0.5076,
+   "text": "Aadhaar"
+  },
+  {
+   "page": "12_support_chat.html",
+   "unit": 5,
+   "start": 24,
+   "end": 38,
+   "label": "PHONE",
+   "model_label": "phone number",
+   "score": 0.4519,
+   "text": "8579 7543 2313"
+  },
+  {
+   "page": "12_support_chat.html",
+   "unit": 5,
+   "start": 13,
+   "end": 20,
+   "label": "NAME",
+   "model_label": "name",
+   "score": 0.322,
+   "text": "aadhaar"
+  },
+  {
+   "page": "12_support_chat.html",
+   "unit": 6,
+   "start": 10,
+   "end": 13,
+   "label": "BANK_ACCOUNT",
+   "model_label": "bank account",
+   "score": 0.4057,
+   "text": "OTP"
+  },
+  {
+   "page": "12_support_chat.html",
+   "unit": 7,
+   "start": 17,
+   "end": 23,
+   "label": "PASSWORD",
+   "model_label": "password",
+   "score": 0.568,
+   "text": "482913"
+  },
+  {
+   "page": "12_support_chat.html",
+   "unit": 7,
+   "start": 10,
+   "end": 13,
+   "label": "PASSWORD",
+   "model_label": "password",
+   "score": 0.4986,
+   "text": "OTP"
+  },
+  {
+   "page": "12_support_chat.html",
+   "unit": 8,
+   "start": 45,
+   "end": 57,
+   "label": "PHONE",
+   "model_label": "phone number",
+   "score": 0.7581,
+   "text": "259013962459"
+  },
+  {
+   "page": "12_support_chat.html",
+   "unit": 9,
+   "start": 31,
+   "end": 36,
+   "label": "USERNAME",
+   "model_label": "user name",
+   "score": 0.3754,
+   "text": "farah"
+  }
+ ]
+}

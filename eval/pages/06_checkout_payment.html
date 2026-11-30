@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Checkout - Payment</title>
+<style>body{font-family:Arial;margin:30px} label{display:block;margin-top:10px}</style>
+</head><body>
+<h1>Payment</h1>
+<p>Order total: Rs. 12,499.00 &middot; Order ID 20261117004512</p>
+<form>
+  <label>Name on card <input type="text" name="cc-name" autocomplete="cc-name" data-pii="NAME"></label>
+  <label>Card number <input type="text" name="card-number" autocomplete="cc-number" data-pii="CARD"></label>
+  <label>Expiry (MM/YY) <input type="text" name="cc-exp" autocomplete="cc-exp" data-pii="CARD_EXPIRY"></label>
+  <label>CVV <input type="password" name="cvv" autocomplete="cc-csc" data-pii="CVV"></label>
+  <label>Coupon code <input type="text" name="coupon" placeholder="e.g. DIWALI500"></label>
+</form>
+
+<h2>Review</h2>
+<p>Card: <span data-pii="CARD">4111 1111 1111 1111</span> (Visa)</p>
+<p>Saved card: XXXX XXXX XXXX 4444 (Mastercard)</p>
+<p>Billing address: <span data-pii="ADDRESS">22 Park Street, Kolkata <span data-pii="PIN_CODE">700016</span></span></p>
+<p>GSTIN of seller 29ABCDE1234F1Z5. Your EMI option: 6 months at 14% p.a.</p>
+</body></html>

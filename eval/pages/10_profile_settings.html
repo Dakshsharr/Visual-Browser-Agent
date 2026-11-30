@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Profile settings</title>
+<style>body{font-family:Arial;margin:30px} label{display:block;margin-top:10px}</style>
+</head><body>
+<h1>Your profile</h1>
+<form>
+  <label>First name <input type="text" name="first-name" value="Vikram" data-pii="NAME"></label>
+  <label>Last name <input type="text" name="last-name" value="Malhotra" data-pii="NAME"></label>
+  <label>Email address <input type="email" name="email-address" value="vikram.malhotra@outlook.com" data-pii="EMAIL"></label>
+  <label>Phone <input type="tel" name="phone" value="+91 98110 45678" data-pii="PHONE"></label>
+  <label>Birthday <input type="text" name="birthday" value="1990-07-14" data-pii="DOB"></label>
+  <label>Home address <input type="text" name="home-address" value="B-12, Greater Kailash II, New Delhi" data-pii="ADDRESS"></label>
+  <label>Emergency contact <input type="tel" name="emergency-contact" value="9811198111" data-pii="PHONE"></label>
+  <label>Theme <select name="theme"><option>Light</option><option>Dark</option></select></label>
+  <label>Language <select name="language"><option>English</option><option>Hindi</option></select></label>
+  <label>Time zone <input type="text" name="timezone" value="UTC+05:30"></label>
+</form>
+<h2>About me</h2>
+<p data-pii="NAME">Vikram Malhotra</p>
+<p>Product designer based in Delhi. For freelance work reach me at <span data-pii="PHONE">98110 45678</span> or drop a mail at <span data-pii="EMAIL">hello@vikramdesigns.in</span>.</p>
+<p>Member since 2019 &middot; 128 followers &middot; 3456 profile views</p>
+</body></html>

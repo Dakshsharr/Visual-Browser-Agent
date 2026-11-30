@@ -1,0 +1,16 @@
+{
+  "name": "privacy-agent-eval",
+  "version": "1.0.0",
+  "description": "Precision/recall evaluation for the Browser Privacy Agent extension",
+  "scripts": {
+    "eval": "node run-dom-eval.js"
+  },
+  "dependencies": {
+    "@newmean-ai/pii": "^1.7.2",
+    "jsdom": "^24.1.3"
+  },
+  "private": true,
+  "devDependencies": {
+    "puppeteer-core": "^23.11.1"
+  }
+}

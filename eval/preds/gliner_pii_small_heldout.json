@@ -1,0 +1,1011 @@
+{
+ "model": "/home/claude/models/knowledgator/gliner-pii-small-v1.0",
+ "onnx": "onnx/model_quint8.onnx",
+ "labels": {
+  "name": "NAME",
+  "name medical professional": "NAME",
+  "dob": "DOB",
+  "email address": "EMAIL",
+  "phone number": "PHONE",
+  "location address": "ADDRESS",
+  "bank account": "BANK_ACCOUNT",
+  "user name": "USERNAME",
+  "password": "PASSWORD",
+  "medical condition": "MEDICAL"
+ },
+ "load_seconds": 0.4152224063873291,
+ "run_seconds": 4.413872003555298,
+ "units": 73,
+ "predictions": [
+  {
+   "page": "h01_email_inbox.html",
+   "unit": 1,
+   "start": 57,
+   "end": 61,
+   "label": "DOB",
+   "model_label": "dob",
+   "score": 0.3388,
+   "text": "4 pm"
+  },
+  {
+   "page": "h01_email_inbox.html",
+   "unit": 1,
+   "start": 63,
+   "end": 71,
+   "label": "DOB",
+   "model_label": "dob",
+   "score": 0.3138,
+   "text": "10:42 AM"
+  },
+  {
+   "page": "h01_email_inbox.html",
+   "unit": 2,
+   "start": 0,
+   "end": 6,
+   "label": "BANK_ACCOUNT",
+   "model_label": "bank account",
+   "score": 0.3767,
+   "text": "Amazon"
+  },
+  {
+   "page": "h01_email_inbox.html",
+   "unit": 3,
+   "start": 50,
+   "end": 56,
+   "label": "PASSWORD",
+   "model_label": "password",
+   "score": 0.6701,
+   "text": "XX4521"
+  },
+  {
+   "page": "h01_email_inbox.html",
+   "unit": 3,
+   "start": 0,
+   "end": 9,
+   "label": "BANK_ACCOUNT",
+   "model_label": "bank account",
+   "score": 0.393,
+   "text": "HDFC Bank"
+  },
+  {
+   "page": "h01_email_inbox.html",
+   "unit": 3,
+   "start": 46,
+   "end": 47,
+   "label": "USERNAME",
+   "model_label": "user name",
+   "score": 0.3406,
+   "text": "A"
+  },
+  {
+   "page": "h01_email_inbox.html",
+   "unit": 4,
+   "start": 14,
+   "end": 22,
+   "label": "DOB",
+   "model_label": "dob",
+   "score": 0.3668,
+   "text": "Thursday"
+  },
+  {
+   "page": "h01_email_inbox.html",
+   "unit": 5,
+   "start": 6,
+   "end": 17,
+   "label": "NAME",
+   "model_label": "name",
+   "score": 0.403,
+   "text": "Sunil Mehra"
+  },
+  {
+   "page": "h01_email_inbox.html",
+   "unit": 7,
+   "start": 0,
+   "end": 8,
+   "label": "NAME",
+   "model_label": "name",
+   "score": 0.4607,
+   "text": "Hi Deepa"
+  },
+  {
+   "page": "h01_email_inbox.html",
+   "unit": 8,
+   "start": 177,
+   "end": 188,
+   "label": "PHONE",
+   "model_label": "phone number",
+   "score": 0.9218,
+   "text": "98950 22114"
+  },
+  {
+   "page": "h01_email_inbox.html",
+   "unit": 8,
+   "start": 88,
+   "end": 121,
+   "label": "ADDRESS",
+   "model_label": "location address",
+   "score": 0.785,
+   "text": "Lake View Towers, Kakkanad, Kochi"
+  },
+  {
+   "page": "h01_email_inbox.html",
+   "unit": 8,
+   "start": 78,
+   "end": 86,
+   "label": "ADDRESS",
+   "model_label": "location address",
+   "score": 0.4117,
+   "text": "Flat 12B"
+  },
+  {
+   "page": "h01_email_inbox.html",
+   "unit": 10,
+   "start": 66,
+   "end": 75,
+   "label": "ADDRESS",
+   "model_label": "location address",
+   "score": 0.681,
+   "text": "Bengaluru"
+  },
+  {
+   "page": "h01_email_inbox.html",
+   "unit": 10,
+   "start": 78,
+   "end": 85,
+   "label": "ADDRESS",
+   "model_label": "location address",
+   "score": 0.6199,
+   "text": "Chennai"
+  },
+  {
+   "page": "h01_email_inbox.html",
+   "unit": 10,
+   "start": 58,
+   "end": 63,
+   "label": "NAME",
+   "model_label": "name",
+   "score": 0.5358,
+   "text": "Kochi"
+  },
+  {
+   "page": "h01_email_inbox.html",
+   "unit": 10,
+   "start": 0,
+   "end": 7,
+   "label": "NAME",
+   "model_label": "name",
+   "score": 0.3829,
+   "text": "Regards"
+  },
+  {
+   "page": "h02_resume.html",
+   "unit": 0,
+   "start": 0,
+   "end": 5,
+   "label": "NAME",
+   "model_label": "name",
+   "score": 0.443,
+   "text": "Pooja"
+  },
+  {
+   "page": "h02_resume.html",
+   "unit": 1,
+   "start": 27,
+   "end": 42,
+   "label": "PHONE",
+   "model_label": "phone number",
+   "score": 0.603,
+   "text": "+91 90031 77452"
+  },
+  {
+   "page": "h02_resume.html",
+   "unit": 1,
+   "start": 66,
+   "end": 75,
+   "label": "ADDRESS",
+   "model_label": "location address",
+   "score": 0.5893,
+   "text": "Jayanagar"
+  },
+  {
+   "page": "h02_resume.html",
+   "unit": 1,
+   "start": 0,
+   "end": 5,
+   "label": "NAME",
+   "model_label": "name",
+   "score": 0.4167,
+   "text": "pooja"
+  },
+  {
+   "page": "h02_resume.html",
+   "unit": 1,
+   "start": 77,
+   "end": 93,
+   "label": "ADDRESS",
+   "model_label": "location address",
+   "score": 0.3961,
+   "text": "Bengaluru 560041"
+  },
+  {
+   "page": "h02_resume.html",
+   "unit": 2,
+   "start": 0,
+   "end": 7,
+   "label": "MEDICAL",
+   "model_label": "medical condition",
+   "score": 0.315,
+   "text": "Summary"
+  },
+  {
+   "page": "h02_resume.html",
+   "unit": 5,
+   "start": 37,
+   "end": 46,
+   "label": "ADDRESS",
+   "model_label": "location address",
+   "score": 0.7598,
+   "text": "Bengaluru"
+  },
+  {
+   "page": "h02_resume.html",
+   "unit": 5,
+   "start": 27,
+   "end": 35,
+   "label": "USERNAME",
+   "model_label": "user name",
+   "score": 0.589,
+   "text": "Razorpay"
+  },
+  {
+   "page": "h02_resume.html",
+   "unit": 5,
+   "start": 0,
+   "end": 24,
+   "label": "NAME",
+   "model_label": "name",
+   "score": 0.4277,
+   "text": "Senior Software Engineer"
+  },
+  {
+   "page": "h02_resume.html",
+   "unit": 7,
+   "start": 9,
+   "end": 17,
+   "label": "NAME",
+   "model_label": "name",
+   "score": 0.4083,
+   "text": "3 junior"
+  },
+  {
+   "page": "h02_resume.html",
+   "unit": 8,
+   "start": 20,
+   "end": 27,
+   "label": "USERNAME",
+   "model_label": "user name",
+   "score": 0.5869,
+   "text": "Infosys"
+  },
+  {
+   "page": "h02_resume.html",
+   "unit": 8,
+   "start": 29,
+   "end": 35,
+   "label": "NAME",
+   "model_label": "name",
+   "score": 0.5094,
+   "text": "Mysuru"
+  },
+  {
+   "page": "h02_resume.html",
+   "unit": 8,
+   "start": 0,
+   "end": 17,
+   "label": "NAME",
+   "model_label": "name medical professional",
+   "score": 0.4834,
+   "text": "Software Engineer"
+  },
+  {
+   "page": "h02_resume.html",
+   "unit": 8,
+   "start": 38,
+   "end": 42,
+   "label": "DOB",
+   "model_label": "dob",
+   "score": 0.3231,
+   "text": "2020"
+  },
+  {
+   "page": "h02_resume.html",
+   "unit": 9,
+   "start": 0,
+   "end": 9,
+   "label": "NAME",
+   "model_label": "name medical professional",
+   "score": 0.3119,
+   "text": "Education"
+  },
+  {
+   "page": "h02_resume.html",
+   "unit": 10,
+   "start": 39,
+   "end": 48,
+   "label": "DOB",
+   "model_label": "dob",
+   "score": 0.3443,
+   "text": "2016\u20132020"
+  },
+  {
+   "page": "h02_resume.html",
+   "unit": 12,
+   "start": 15,
+   "end": 28,
+   "label": "DOB",
+   "model_label": "dob",
+   "score": 0.4933,
+   "text": "17 March 1998"
+  },
+  {
+   "page": "h02_resume.html",
+   "unit": 14,
+   "start": 46,
+   "end": 54,
+   "label": "USERNAME",
+   "model_label": "user name",
+   "score": 0.361,
+   "text": "razorpay"
+  },
+  {
+   "page": "h02_resume.html",
+   "unit": 14,
+   "start": 35,
+   "end": 41,
+   "label": "USERNAME",
+   "model_label": "user name",
+   "score": 0.3547,
+   "text": "arvind"
+  },
+  {
+   "page": "h02_resume.html",
+   "unit": 14,
+   "start": 13,
+   "end": 32,
+   "label": "NAME",
+   "model_label": "name",
+   "score": 0.3187,
+   "text": "Engineering Manager"
+  },
+  {
+   "page": "h03_chat.html",
+   "unit": 1,
+   "start": 36,
+   "end": 44,
+   "label": "DOB",
+   "model_label": "dob",
+   "score": 0.4243,
+   "text": "saturday"
+  },
+  {
+   "page": "h03_chat.html",
+   "unit": 1,
+   "start": 8,
+   "end": 9,
+   "label": "NAME",
+   "model_label": "name",
+   "score": 0.3299,
+   "text": "u"
+  },
+  {
+   "page": "h03_chat.html",
+   "unit": 3,
+   "start": 39,
+   "end": 62,
+   "label": "ADDRESS",
+   "model_label": "location address",
+   "score": 0.5958,
+   "text": "Aundh petrol pump, Pune"
+  },
+  {
+   "page": "h03_chat.html",
+   "unit": 3,
+   "start": 8,
+   "end": 32,
+   "label": "ADDRESS",
+   "model_label": "location address",
+   "score": 0.5932,
+   "text": "B-404, Sai Krupa Society"
+  },
+  {
+   "page": "h03_chat.html",
+   "unit": 4,
+   "start": 47,
+   "end": 57,
+   "label": "PHONE",
+   "model_label": "phone number",
+   "score": 0.8398,
+   "text": "9822045678"
+  },
+  {
+   "page": "h03_chat.html",
+   "unit": 5,
+   "start": 59,
+   "end": 66,
+   "label": "USERNAME",
+   "model_label": "user name",
+   "score": 0.5666,
+   "text": "okicici"
+  },
+  {
+   "page": "h03_chat.html",
+   "unit": 5,
+   "start": 46,
+   "end": 52,
+   "label": "NAME",
+   "model_label": "name",
+   "score": 0.5563,
+   "text": "anjali"
+  },
+  {
+   "page": "h03_chat.html",
+   "unit": 5,
+   "start": 53,
+   "end": 58,
+   "label": "NAME",
+   "model_label": "name",
+   "score": 0.5245,
+   "text": "desai"
+  },
+  {
+   "page": "h03_chat.html",
+   "unit": 5,
+   "start": 6,
+   "end": 9,
+   "label": "USERNAME",
+   "model_label": "user name",
+   "score": 0.4484,
+   "text": "btw"
+  },
+  {
+   "page": "h03_chat.html",
+   "unit": 5,
+   "start": 0,
+   "end": 4,
+   "label": "NAME",
+   "model_label": "name",
+   "score": 0.3781,
+   "text": "cool"
+  },
+  {
+   "page": "h03_chat.html",
+   "unit": 5,
+   "start": 58,
+   "end": 59,
+   "label": "USERNAME",
+   "model_label": "user name",
+   "score": 0.3361,
+   "text": "@"
+  },
+  {
+   "page": "h03_chat.html",
+   "unit": 7,
+   "start": 57,
+   "end": 58,
+   "label": "ADDRESS",
+   "model_label": "location address",
+   "score": 0.5751,
+   "text": "7"
+  },
+  {
+   "page": "h03_chat.html",
+   "unit": 7,
+   "start": 42,
+   "end": 53,
+   "label": "ADDRESS",
+   "model_label": "location address",
+   "score": 0.5154,
+   "text": "PVR Phoenix"
+  },
+  {
+   "page": "h03_chat.html",
+   "unit": 8,
+   "start": 50,
+   "end": 54,
+   "label": "DOB",
+   "model_label": "dob",
+   "score": 0.4625,
+   "text": "14th"
+  },
+  {
+   "page": "h03_chat.html",
+   "unit": 9,
+   "start": 0,
+   "end": 8,
+   "label": "NAME",
+   "model_label": "name",
+   "score": 0.5527,
+   "text": "haha yes"
+  },
+  {
+   "page": "h04_certificate.html",
+   "unit": 2,
+   "start": 28,
+   "end": 37,
+   "label": "PASSWORD",
+   "model_label": "password",
+   "score": 0.6547,
+   "text": "0042178 \u00b7"
+  },
+  {
+   "page": "h04_certificate.html",
+   "unit": 2,
+   "start": 48,
+   "end": 60,
+   "label": "DOB",
+   "model_label": "dob",
+   "score": 0.4243,
+   "text": "03-10-2026 \u00b7"
+  },
+  {
+   "page": "h04_certificate.html",
+   "unit": 3,
+   "start": 102,
+   "end": 168,
+   "label": "ADDRESS",
+   "model_label": "location address",
+   "score": 0.7065,
+   "text": "Ward No. 7, Village Kheroda, Tehsil Vallabhnagar, District Udaipur"
+  },
+  {
+   "page": "h04_certificate.html",
+   "unit": 3,
+   "start": 61,
+   "end": 87,
+   "label": "NAME",
+   "model_label": "name",
+   "score": 0.6914,
+   "text": "Shri Bhanwar Singh Rathore"
+  },
+  {
+   "page": "h04_certificate.html",
+   "unit": 3,
+   "start": 24,
+   "end": 51,
+   "label": "NAME",
+   "model_label": "name",
+   "score": 0.4932,
+   "text": "Shri Mahendra Singh Rathore"
+  },
+  {
+   "page": "h04_certificate.html",
+   "unit": 4,
+   "start": 61,
+   "end": 68,
+   "label": "USERNAME",
+   "model_label": "user name",
+   "score": 0.4114,
+   "text": "Patwari"
+  },
+  {
+   "page": "h04_certificate.html",
+   "unit": 5,
+   "start": 58,
+   "end": 65,
+   "label": "BANK_ACCOUNT",
+   "model_label": "bank account",
+   "score": 0.5998,
+   "text": "e-Mitra"
+  },
+  {
+   "page": "h04_certificate.html",
+   "unit": 5,
+   "start": 19,
+   "end": 28,
+   "label": "NAME",
+   "model_label": "name",
+   "score": 0.4725,
+   "text": "Tehsildar"
+  },
+  {
+   "page": "h04_certificate.html",
+   "unit": 5,
+   "start": 30,
+   "end": 42,
+   "label": "NAME",
+   "model_label": "name",
+   "score": 0.3216,
+   "text": "Vallabhnagar"
+  },
+  {
+   "page": "h05_news.html",
+   "unit": 0,
+   "start": 49,
+   "end": 56,
+   "label": "ADDRESS",
+   "model_label": "location address",
+   "score": 0.3148,
+   "text": "markets"
+  },
+  {
+   "page": "h05_news.html",
+   "unit": 1,
+   "start": 0,
+   "end": 9,
+   "label": "ADDRESS",
+   "model_label": "location address",
+   "score": 0.7044,
+   "text": "New Delhi"
+  },
+  {
+   "page": "h05_news.html",
+   "unit": 1,
+   "start": 11,
+   "end": 27,
+   "label": "DOB",
+   "model_label": "dob",
+   "score": 0.3634,
+   "text": "16 November 2026"
+  },
+  {
+   "page": "h05_news.html",
+   "unit": 2,
+   "start": 189,
+   "end": 210,
+   "label": "NAME",
+   "model_label": "name",
+   "score": 0.3329,
+   "text": "Reserve Bank governor"
+  },
+  {
+   "page": "h05_news.html",
+   "unit": 3,
+   "start": 140,
+   "end": 145,
+   "label": "NAME",
+   "model_label": "name medical professional",
+   "score": 0.3551,
+   "text": "Nifty"
+  },
+  {
+   "page": "h05_news.html",
+   "unit": 4,
+   "start": 128,
+   "end": 155,
+   "label": "ADDRESS",
+   "model_label": "location address",
+   "score": 0.4516,
+   "text": "Karnataka and Uttar Pradesh"
+  },
+  {
+   "page": "h05_news.html",
+   "unit": 4,
+   "start": 12,
+   "end": 19,
+   "label": "NAME",
+   "model_label": "name",
+   "score": 0.42,
+   "text": "Infosys"
+  },
+  {
+   "page": "h05_news.html",
+   "unit": 4,
+   "start": 74,
+   "end": 83,
+   "label": "ADDRESS",
+   "model_label": "location address",
+   "score": 0.353,
+   "text": "Bengaluru"
+  },
+  {
+   "page": "h05_news.html",
+   "unit": 5,
+   "start": 46,
+   "end": 57,
+   "label": "USERNAME",
+   "model_label": "user name",
+   "score": 0.3287,
+   "text": "dailyledger"
+  },
+  {
+   "page": "h06_appointment.html",
+   "unit": 1,
+   "start": 25,
+   "end": 33,
+   "label": "DOB",
+   "model_label": "dob",
+   "score": 0.4837,
+   "text": "34 years"
+  },
+  {
+   "page": "h06_appointment.html",
+   "unit": 4,
+   "start": 22,
+   "end": 43,
+   "label": "ADDRESS",
+   "model_label": "location address",
+   "score": 0.8145,
+   "text": "Sector 17, Chandigarh"
+  },
+  {
+   "page": "h06_appointment.html",
+   "unit": 5,
+   "start": 54,
+   "end": 63,
+   "label": "MEDICAL",
+   "model_label": "medical condition",
+   "score": 0.7125,
+   "text": "gastritis"
+  },
+  {
+   "page": "h06_appointment.html",
+   "unit": 5,
+   "start": 28,
+   "end": 39,
+   "label": "MEDICAL",
+   "model_label": "medical condition",
+   "score": 0.6534,
+   "text": "acid reflux"
+  },
+  {
+   "page": "h06_appointment.html",
+   "unit": 5,
+   "start": 68,
+   "end": 80,
+   "label": "MEDICAL",
+   "model_label": "medical condition",
+   "score": 0.6021,
+   "text": "pantoprazole"
+  },
+  {
+   "page": "h06_appointment.html",
+   "unit": 5,
+   "start": 87,
+   "end": 93,
+   "label": "DOB",
+   "model_label": "dob",
+   "score": 0.5473,
+   "text": "August"
+  },
+  {
+   "page": "h06_appointment.html",
+   "unit": 6,
+   "start": 109,
+   "end": 115,
+   "label": "BANK_ACCOUNT",
+   "model_label": "bank account",
+   "score": 0.3697,
+   "text": "clinic"
+  },
+  {
+   "page": "h06_appointment.html",
+   "unit": 7,
+   "start": 54,
+   "end": 65,
+   "label": "PHONE",
+   "model_label": "phone number",
+   "score": 0.7358,
+   "text": "98140 33221"
+  },
+  {
+   "page": "h06_appointment.html",
+   "unit": 7,
+   "start": 11,
+   "end": 26,
+   "label": "PASSWORD",
+   "model_label": "password",
+   "score": 0.5528,
+   "text": "APC-77120-NOV \u00b7"
+  },
+  {
+   "page": "h07_social.html",
+   "unit": 0,
+   "start": 7,
+   "end": 14,
+   "label": "ADDRESS",
+   "model_label": "location address",
+   "score": 0.4298,
+   "text": "Qureshi"
+  },
+  {
+   "page": "h07_social.html",
+   "unit": 1,
+   "start": 1,
+   "end": 14,
+   "label": "USERNAME",
+   "model_label": "user name",
+   "score": 0.6343,
+   "text": "sameer_clicks"
+  },
+  {
+   "page": "h07_social.html",
+   "unit": 2,
+   "start": 66,
+   "end": 83,
+   "label": "ADDRESS",
+   "model_label": "location address",
+   "score": 0.4494,
+   "text": "Hazratganj Studio"
+  },
+  {
+   "page": "h07_social.html",
+   "unit": 2,
+   "start": 47,
+   "end": 54,
+   "label": "ADDRESS",
+   "model_label": "location address",
+   "score": 0.3335,
+   "text": "Lucknow"
+  },
+  {
+   "page": "h07_social.html",
+   "unit": 3,
+   "start": 18,
+   "end": 31,
+   "label": "DOB",
+   "model_label": "dob",
+   "score": 0.3479,
+   "text": "312 following"
+  },
+  {
+   "page": "h07_social.html",
+   "unit": 3,
+   "start": 2,
+   "end": 5,
+   "label": "DOB",
+   "model_label": "dob",
+   "score": 0.335,
+   "text": "284"
+  },
+  {
+   "page": "h07_social.html",
+   "unit": 4,
+   "start": 15,
+   "end": 27,
+   "label": "ADDRESS",
+   "model_label": "location address",
+   "score": 0.4954,
+   "text": "Rumi Darwaza"
+  },
+  {
+   "page": "h07_social.html",
+   "unit": 5,
+   "start": 0,
+   "end": 3,
+   "label": "DOB",
+   "model_label": "dob",
+   "score": 0.4856,
+   "text": "412"
+  },
+  {
+   "page": "h07_social.html",
+   "unit": 6,
+   "start": 1,
+   "end": 6,
+   "label": "USERNAME",
+   "model_label": "user name",
+   "score": 0.3394,
+   "text": "nehaa"
+  },
+  {
+   "page": "h07_social.html",
+   "unit": 7,
+   "start": 31,
+   "end": 39,
+   "label": "ADDRESS",
+   "model_label": "location address",
+   "score": 0.5507,
+   "text": "Imambara"
+  },
+  {
+   "page": "h07_social.html",
+   "unit": 7,
+   "start": 0,
+   "end": 14,
+   "label": "USERNAME",
+   "model_label": "user name",
+   "score": 0.4977,
+   "text": "@sameer_clicks"
+  },
+  {
+   "page": "h07_social.html",
+   "unit": 8,
+   "start": 1,
+   "end": 14,
+   "label": "USERNAME",
+   "model_label": "user name",
+   "score": 0.5322,
+   "text": "vik_traveller"
+  },
+  {
+   "page": "h07_social.html",
+   "unit": 8,
+   "start": 23,
+   "end": 36,
+   "label": "NAME",
+   "model_label": "name",
+   "score": 0.5079,
+   "text": "Aditya Bansal"
+  },
+  {
+   "page": "h08_complaint.html",
+   "unit": 0,
+   "start": 0,
+   "end": 18,
+   "label": "NAME",
+   "model_label": "name medical professional",
+   "score": 0.3757,
+   "text": "Customer Grievance"
+  },
+  {
+   "page": "h08_complaint.html",
+   "unit": 1,
+   "start": 21,
+   "end": 39,
+   "label": "PASSWORD",
+   "model_label": "password",
+   "score": 0.6684,
+   "text": "CMP-2026-11-008812"
+  },
+  {
+   "page": "h08_complaint.html",
+   "unit": 2,
+   "start": 9,
+   "end": 14,
+   "label": "NAME",
+   "model_label": "name",
+   "score": 0.3995,
+   "text": "Madam"
+  },
+  {
+   "page": "h08_complaint.html",
+   "unit": 3,
+   "start": 52,
+   "end": 64,
+   "label": "PASSWORD",
+   "model_label": "password",
+   "score": 0.6521,
+   "text": "002101567890"
+  },
+  {
+   "page": "h08_complaint.html",
+   "unit": 3,
+   "start": 240,
+   "end": 244,
+   "label": "DOB",
+   "model_label": "dob",
+   "score": 0.5215,
+   "text": "7781"
+  },
+  {
+   "page": "h08_complaint.html",
+   "unit": 4,
+   "start": 31,
+   "end": 41,
+   "label": "PHONE",
+   "model_label": "phone number",
+   "score": 0.9408,
+   "text": "9444188221"
+  },
+  {
+   "page": "h08_complaint.html",
+   "unit": 4,
+   "start": 119,
+   "end": 129,
+   "label": "PASSWORD",
+   "model_label": "password",
+   "score": 0.8377,
+   "text": "CKLPS4412M"
+  },
+  {
+   "page": "h08_complaint.html",
+   "unit": 4,
+   "start": 60,
+   "end": 106,
+   "label": "ADDRESS",
+   "model_label": "location address",
+   "score": 0.4647,
+   "text": "No. 5, Kutchery Road, Mylapore, Chennai 600004"
+  }
+ ]
+}

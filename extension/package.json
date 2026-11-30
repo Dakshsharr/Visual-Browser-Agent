@@ -1,15 +1,17 @@
 {
-  "name": "extension",
+  "name": "privacy-browser-agent-extension",
   "version": "1.0.0",
-  "main": "content.js",
   "scripts": {
-    "build": "esbuild ocr.js --bundle --format=esm --outfile=ocr.bundle.js"
+    "build": "npm run build:ocr && npm run build:ml",
+    "build:ocr": "esbuild ocr.js --bundle --format=esm --outfile=ocr.bundle.js",
+    "build:ml": "esbuild src/ml-worker.js --bundle --format=iife --external:onnxruntime-web --outfile=ml-worker.bundle.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "description": "",
+  "description": "Privacy-preserving visual browser agent (Chrome extension)",
   "dependencies": {
+    "@newmean-ai/pii": "^1.7.2",
     "tesseract.js": "^7.0.0"
   },
   "devDependencies": {

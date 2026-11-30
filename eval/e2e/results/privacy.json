@@ -1,0 +1,93 @@
+{
+  "pages/fast": {
+    "labeled_values": 77,
+    "reached_server": 15,
+    "protected_pct": 80.5,
+    "avg_sanitize_ms": 11,
+    "leaks": [
+      "02_bank_dashboard.html: NAME \"Priya Sharma\"",
+      "02_bank_dashboard.html: NAME \"Priya Sharma\"",
+      "02_bank_dashboard.html: NAME \"Anil Sharma\"",
+      "03_student_records.html: NAME \"Dr. Meera Nair\"",
+      "04_ecommerce_order.html: NAME \"Karthik Subramanian\"",
+      "07_hospital_record.html: NAME \"Lakshmi Narayanan\"",
+      "07_hospital_record.html: MEDICAL \"Type 2 diabetes mellitus with diabetic n\"",
+      "07_hospital_record.html: NAME \"Dr. R. Balaji\"",
+      "08_scholarship_application.html: FINANCIAL \"Rs. 2,40,000\"",
+      "09_news_article.html: NAME \"Aditi Rao\"",
+      "10_profile_settings.html: NAME \"Vikram Malhotra\"",
+      "11_job_application.html: NAME \"Nikhil Joshi\"",
+      "11_job_application.html: EMPLOYMENT \"Infotrend Analytics\"",
+      "11_job_application.html: NAME \"Nikhil Joshi\"",
+      "12_support_chat.html: NAME \"Farah Khan\""
+    ]
+  },
+  "pages/balanced": {
+    "labeled_values": 77,
+    "reached_server": 3,
+    "protected_pct": 96.1,
+    "avg_sanitize_ms": 189,
+    "leaks": [
+      "07_hospital_record.html: MEDICAL \"Type 2 diabetes mellitus with diabetic n\"",
+      "08_scholarship_application.html: FINANCIAL \"Rs. 2,40,000\"",
+      "11_job_application.html: EMPLOYMENT \"Infotrend Analytics\""
+    ]
+  },
+  "pages-heldout/fast": {
+    "labeled_values": 49,
+    "reached_server": 35,
+    "protected_pct": 28.6,
+    "avg_sanitize_ms": 9,
+    "leaks": [
+      "h01_email_inbox.html: NAME \"Sunil Mehra\"",
+      "h01_email_inbox.html: NAME \"Sunil Mehra\"",
+      "h01_email_inbox.html: NAME \"Deepa Krishnan\"",
+      "h01_email_inbox.html: NAME \"Deepa\"",
+      "h01_email_inbox.html: NAME \"Ramesh Pillai\"",
+      "h01_email_inbox.html: ADDRESS \"Flat 12B, Lake View Towers, Kakkanad, Ko\"",
+      "h01_email_inbox.html: NAME \"Sunil Mehra\"",
+      "h02_resume.html: NAME \"Pooja Venkataraman\"",
+      "h02_resume.html: DOB \"17 March 1998\"",
+      "h02_resume.html: NAME \"Arvind Rao\"",
+      "h03_chat.html: NAME \"Anjali Desai\"",
+      "h03_chat.html: ADDRESS \"B-404, Sai Krupa Society, near Aundh pet\"",
+      "h03_chat.html: NAME \"rahul\"",
+      "h03_chat.html: NAME \"Kiran Bhat\"",
+      "h03_chat.html: DOB \"14th of august\"",
+      "h04_certificate.html: NAME \"Shri Mahendra Singh Rathore\"",
+      "h04_certificate.html: NAME \"Shri Bhanwar Singh Rathore\"",
+      "h04_certificate.html: ADDRESS \"Ward No. 7, Village Kheroda, Tehsil Vall\"",
+      "h04_certificate.html: FINANCIAL \"Rs. 1,85,000\"",
+      "h05_news.html: NAME \"Meghna Iyer\"",
+      "h06_appointment.html: NAME \"Gurpreet Kaur\"",
+      "h06_appointment.html: NAME \"Dr. Harish Chandra\"",
+      "h06_appointment.html: MEDICAL \"recurring acid reflux and suspected gast\"",
+      "h06_appointment.html: NAME \"Manpreet Singh\"",
+      "h07_social.html: NAME \"Sameer Qureshi\"",
+      "h07_social.html: USERNAME \"@sameer_clicks\"",
+      "h07_social.html: LOCATION \"Lucknow\"",
+      "h07_social.html: USERNAME \"@nehaa.sharma\"",
+      "h07_social.html: USERNAME \"@sameer_clicks\"",
+      "h07_social.html: USERNAME \"@vik_traveller\"",
+      "h07_social.html: NAME \"Aditya Bansal\"",
+      "h08_complaint.html: NAME \"Meenakshi Sundaram\"",
+      "h08_complaint.html: BANK_ACCOUNT \"002101567890\"",
+      "h08_complaint.html: NAME \"Sundaram Venkatesh\"",
+      "h08_complaint.html: NAME \"Meenakshi Sundaram\""
+    ]
+  },
+  "pages-heldout/balanced": {
+    "labeled_values": 49,
+    "reached_server": 6,
+    "protected_pct": 87.8,
+    "avg_sanitize_ms": 222,
+    "leaks": [
+      "h02_resume.html: DOB \"17 March 1998\"",
+      "h03_chat.html: DOB \"14th of august\"",
+      "h04_certificate.html: FINANCIAL \"Rs. 1,85,000\"",
+      "h06_appointment.html: MEDICAL \"recurring acid reflux and suspected gast\"",
+      "h07_social.html: LOCATION \"Lucknow\"",
+      "h08_complaint.html: BANK_ACCOUNT \"002101567890\""
+    ]
+  }
+}

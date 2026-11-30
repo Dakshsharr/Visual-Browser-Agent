@@ -1,0 +1,657 @@
+{
+ "model": "/home/claude/models/nationaldesignstudio/rampart",
+ "onnx": "onnx/model_q4.onnx",
+ "load_seconds": 0.047228097915649414,
+ "run_seconds": 0.5358941555023193,
+ "units": 73,
+ "predictions": [
+  {
+   "page": "h01_email_inbox.html",
+   "unit": 1,
+   "start": 0,
+   "end": 11,
+   "label": "NAME",
+   "score": 0.8803,
+   "text": "Sunil Mehra"
+  },
+  {
+   "page": "h01_email_inbox.html",
+   "unit": 5,
+   "start": 6,
+   "end": 17,
+   "label": "NAME",
+   "score": 0.8982,
+   "text": "Sunil Mehra"
+  },
+  {
+   "page": "h01_email_inbox.html",
+   "unit": 5,
+   "start": 20,
+   "end": 47,
+   "label": "EMAIL",
+   "score": 0.8374,
+   "text": "sunil.mehra@buildwell.co.in"
+  },
+  {
+   "page": "h01_email_inbox.html",
+   "unit": 6,
+   "start": 4,
+   "end": 18,
+   "label": "NAME",
+   "score": 0.7812,
+   "text": "Deepa Krishnan"
+  },
+  {
+   "page": "h01_email_inbox.html",
+   "unit": 6,
+   "start": 21,
+   "end": 38,
+   "label": "EMAIL",
+   "score": 0.9682,
+   "text": "deepa.k@gmail.com"
+  },
+  {
+   "page": "h01_email_inbox.html",
+   "unit": 7,
+   "start": 3,
+   "end": 8,
+   "label": "NAME",
+   "score": 0.9999,
+   "text": "Deepa"
+  },
+  {
+   "page": "h01_email_inbox.html",
+   "unit": 8,
+   "start": 51,
+   "end": 64,
+   "label": "NAME",
+   "score": 0.8425,
+   "text": "Ramesh Pillai"
+  },
+  {
+   "page": "h01_email_inbox.html",
+   "unit": 8,
+   "start": 83,
+   "end": 97,
+   "label": "ADDRESS",
+   "score": 0.8421,
+   "text": "12B, Lake View"
+  },
+  {
+   "page": "h01_email_inbox.html",
+   "unit": 8,
+   "start": 106,
+   "end": 121,
+   "label": "ADDRESS",
+   "score": 0.7391,
+   "text": "Kakkanad, Kochi"
+  },
+  {
+   "page": "h01_email_inbox.html",
+   "unit": 8,
+   "start": 177,
+   "end": 188,
+   "label": "PHONE",
+   "score": 0.9896,
+   "text": "98950 22114"
+  },
+  {
+   "page": "h01_email_inbox.html",
+   "unit": 10,
+   "start": 9,
+   "end": 20,
+   "label": "NAME",
+   "score": 0.8688,
+   "text": "Sunil Mehra"
+  },
+  {
+   "page": "h01_email_inbox.html",
+   "unit": 10,
+   "start": 66,
+   "end": 75,
+   "label": "ADDRESS",
+   "score": 0.8319,
+   "text": "Bengaluru"
+  },
+  {
+   "page": "h01_email_inbox.html",
+   "unit": 10,
+   "start": 78,
+   "end": 85,
+   "label": "ADDRESS",
+   "score": 0.854,
+   "text": "Chennai"
+  },
+  {
+   "page": "h02_resume.html",
+   "unit": 1,
+   "start": 0,
+   "end": 24,
+   "label": "EMAIL",
+   "score": 0.88,
+   "text": "pooja.venkat@outlook.com"
+  },
+  {
+   "page": "h02_resume.html",
+   "unit": 1,
+   "start": 28,
+   "end": 42,
+   "label": "PHONE",
+   "score": 0.9956,
+   "text": "91 90031 77452"
+  },
+  {
+   "page": "h02_resume.html",
+   "unit": 1,
+   "start": 45,
+   "end": 93,
+   "label": "ADDRESS",
+   "score": 0.9262,
+   "text": "22/7, 3rd Main Road, Jayanagar, Bengaluru 560041"
+  },
+  {
+   "page": "h02_resume.html",
+   "unit": 8,
+   "start": 29,
+   "end": 35,
+   "label": "ADDRESS",
+   "score": 0.5313,
+   "text": "Mysuru"
+  },
+  {
+   "page": "h02_resume.html",
+   "unit": 12,
+   "start": 51,
+   "end": 56,
+   "label": "NAME",
+   "score": 0.9264,
+   "text": "Tamil"
+  },
+  {
+   "page": "h02_resume.html",
+   "unit": 12,
+   "start": 58,
+   "end": 65,
+   "label": "NAME",
+   "score": 0.9469,
+   "text": "Kannada"
+  },
+  {
+   "page": "h02_resume.html",
+   "unit": 14,
+   "start": 0,
+   "end": 10,
+   "label": "NAME",
+   "score": 0.9911,
+   "text": "Arvind Rao"
+  },
+  {
+   "page": "h02_resume.html",
+   "unit": 14,
+   "start": 35,
+   "end": 58,
+   "label": "EMAIL",
+   "score": 0.9384,
+   "text": "arvind.rao@razorpay.com"
+  },
+  {
+   "page": "h03_chat.html",
+   "unit": 0,
+   "start": 0,
+   "end": 12,
+   "label": "NAME",
+   "score": 0.6188,
+   "text": "Anjali Desai"
+  },
+  {
+   "page": "h03_chat.html",
+   "unit": 3,
+   "start": 8,
+   "end": 13,
+   "label": "ADDRESS",
+   "score": 0.7404,
+   "text": "B-404"
+  },
+  {
+   "page": "h03_chat.html",
+   "unit": 3,
+   "start": 15,
+   "end": 18,
+   "label": "NAME",
+   "score": 0.5257,
+   "text": "Sai"
+  },
+  {
+   "page": "h03_chat.html",
+   "unit": 3,
+   "start": 19,
+   "end": 24,
+   "label": "ADDRESS",
+   "score": 0.3237,
+   "text": "Krupa"
+  },
+  {
+   "page": "h03_chat.html",
+   "unit": 3,
+   "start": 39,
+   "end": 51,
+   "label": "ADDRESS",
+   "score": 0.753,
+   "text": "Aundh petrol"
+  },
+  {
+   "page": "h03_chat.html",
+   "unit": 3,
+   "start": 58,
+   "end": 62,
+   "label": "ADDRESS",
+   "score": 0.8708,
+   "text": "Pune"
+  },
+  {
+   "page": "h03_chat.html",
+   "unit": 4,
+   "start": 5,
+   "end": 10,
+   "label": "NAME",
+   "score": 0.9986,
+   "text": "rahul"
+  },
+  {
+   "page": "h03_chat.html",
+   "unit": 4,
+   "start": 47,
+   "end": 57,
+   "label": "GOV_ID",
+   "score": 0.7691,
+   "text": "9822045678"
+  },
+  {
+   "page": "h03_chat.html",
+   "unit": 5,
+   "start": 46,
+   "end": 66,
+   "label": "NAME",
+   "score": 0.7254,
+   "text": "anjali.desai@okicici"
+  },
+  {
+   "page": "h03_chat.html",
+   "unit": 7,
+   "start": 10,
+   "end": 20,
+   "label": "NAME",
+   "score": 0.81,
+   "text": "Kiran Bhat"
+  },
+  {
+   "page": "h03_chat.html",
+   "unit": 7,
+   "start": 42,
+   "end": 53,
+   "label": "ADDRESS",
+   "score": 0.979,
+   "text": "PVR Phoenix"
+  },
+  {
+   "page": "h03_chat.html",
+   "unit": 7,
+   "start": 57,
+   "end": 58,
+   "label": "ADDRESS",
+   "score": 0.9976,
+   "text": "7"
+  },
+  {
+   "page": "h04_certificate.html",
+   "unit": 0,
+   "start": 14,
+   "end": 23,
+   "label": "ADDRESS",
+   "score": 0.4079,
+   "text": "Rajasthan"
+  },
+  {
+   "page": "h04_certificate.html",
+   "unit": 2,
+   "start": 28,
+   "end": 35,
+   "label": "GOV_ID",
+   "score": 0.8306,
+   "text": "0042178"
+  },
+  {
+   "page": "h04_certificate.html",
+   "unit": 3,
+   "start": 29,
+   "end": 51,
+   "label": "NAME",
+   "score": 0.5767,
+   "text": "Mahendra Singh Rathore"
+  },
+  {
+   "page": "h04_certificate.html",
+   "unit": 3,
+   "start": 66,
+   "end": 87,
+   "label": "NAME",
+   "score": 0.7365,
+   "text": "Bhanwar Singh Rathore"
+  },
+  {
+   "page": "h04_certificate.html",
+   "unit": 3,
+   "start": 102,
+   "end": 106,
+   "label": "ADDRESS",
+   "score": 0.9541,
+   "text": "Ward"
+  },
+  {
+   "page": "h04_certificate.html",
+   "unit": 3,
+   "start": 111,
+   "end": 112,
+   "label": "ADDRESS",
+   "score": 0.9422,
+   "text": "7"
+  },
+  {
+   "page": "h04_certificate.html",
+   "unit": 3,
+   "start": 122,
+   "end": 150,
+   "label": "ADDRESS",
+   "score": 0.9083,
+   "text": "Kheroda, Tehsil Vallabhnagar"
+  },
+  {
+   "page": "h04_certificate.html",
+   "unit": 3,
+   "start": 161,
+   "end": 168,
+   "label": "ADDRESS",
+   "score": 0.9192,
+   "text": "Udaipur"
+  },
+  {
+   "page": "h04_certificate.html",
+   "unit": 5,
+   "start": 30,
+   "end": 42,
+   "label": "ADDRESS",
+   "score": 0.5667,
+   "text": "Vallabhnagar"
+  },
+  {
+   "page": "h05_news.html",
+   "unit": 2,
+   "start": 17,
+   "end": 35,
+   "label": "NAME",
+   "score": 0.9843,
+   "text": "Nirmala Sitharaman"
+  },
+  {
+   "page": "h05_news.html",
+   "unit": 2,
+   "start": 211,
+   "end": 226,
+   "label": "NAME",
+   "score": 0.9582,
+   "text": "Sanjay Malhotra"
+  },
+  {
+   "page": "h05_news.html",
+   "unit": 4,
+   "start": 37,
+   "end": 52,
+   "label": "NAME",
+   "score": 0.6999,
+   "text": "Narayana Murthy"
+  },
+  {
+   "page": "h05_news.html",
+   "unit": 4,
+   "start": 128,
+   "end": 137,
+   "label": "ADDRESS",
+   "score": 0.9631,
+   "text": "Karnataka"
+  },
+  {
+   "page": "h05_news.html",
+   "unit": 4,
+   "start": 142,
+   "end": 155,
+   "label": "ADDRESS",
+   "score": 0.9382,
+   "text": "Uttar Pradesh"
+  },
+  {
+   "page": "h05_news.html",
+   "unit": 5,
+   "start": 11,
+   "end": 22,
+   "label": "NAME",
+   "score": 0.9812,
+   "text": "Meghna Iyer"
+  },
+  {
+   "page": "h05_news.html",
+   "unit": 5,
+   "start": 34,
+   "end": 65,
+   "label": "NAME",
+   "score": 0.7961,
+   "text": "meghna.iyer@dailyledger.example"
+  },
+  {
+   "page": "h06_appointment.html",
+   "unit": 1,
+   "start": 9,
+   "end": 22,
+   "label": "NAME",
+   "score": 0.9995,
+   "text": "Gurpreet Kaur"
+  },
+  {
+   "page": "h06_appointment.html",
+   "unit": 2,
+   "start": 12,
+   "end": 26,
+   "label": "NAME",
+   "score": 0.931,
+   "text": "Harish Chandra"
+  },
+  {
+   "page": "h06_appointment.html",
+   "unit": 4,
+   "start": 29,
+   "end": 43,
+   "label": "ADDRESS",
+   "score": 0.8789,
+   "text": "17, Chandigarh"
+  },
+  {
+   "page": "h06_appointment.html",
+   "unit": 7,
+   "start": 11,
+   "end": 24,
+   "label": "GOV_ID",
+   "score": 0.7886,
+   "text": "APC-77120-NOV"
+  },
+  {
+   "page": "h06_appointment.html",
+   "unit": 7,
+   "start": 37,
+   "end": 51,
+   "label": "NAME",
+   "score": 0.9868,
+   "text": "Manpreet Singh"
+  },
+  {
+   "page": "h06_appointment.html",
+   "unit": 7,
+   "start": 54,
+   "end": 65,
+   "label": "GOV_ID",
+   "score": 0.955,
+   "text": "98140 33221"
+  },
+  {
+   "page": "h07_social.html",
+   "unit": 0,
+   "start": 0,
+   "end": 14,
+   "label": "NAME",
+   "score": 0.9494,
+   "text": "Sameer Qureshi"
+  },
+  {
+   "page": "h07_social.html",
+   "unit": 2,
+   "start": 47,
+   "end": 54,
+   "label": "ADDRESS",
+   "score": 0.9954,
+   "text": "Lucknow"
+  },
+  {
+   "page": "h07_social.html",
+   "unit": 2,
+   "start": 66,
+   "end": 76,
+   "label": "ADDRESS",
+   "score": 0.8723,
+   "text": "Hazratganj"
+  },
+  {
+   "page": "h07_social.html",
+   "unit": 3,
+   "start": 2,
+   "end": 5,
+   "label": "ADDRESS",
+   "score": 0.9659,
+   "text": "284"
+  },
+  {
+   "page": "h07_social.html",
+   "unit": 4,
+   "start": 31,
+   "end": 38,
+   "label": "ADDRESS",
+   "score": 0.934,
+   "text": "lucknow"
+  },
+  {
+   "page": "h07_social.html",
+   "unit": 5,
+   "start": 0,
+   "end": 3,
+   "label": "PHONE",
+   "score": 0.8651,
+   "text": "412"
+  },
+  {
+   "page": "h07_social.html",
+   "unit": 6,
+   "start": 1,
+   "end": 13,
+   "label": "EMAIL",
+   "score": 0.7339,
+   "text": "nehaa.sharma"
+  },
+  {
+   "page": "h07_social.html",
+   "unit": 7,
+   "start": 8,
+   "end": 14,
+   "label": "URL",
+   "score": 0.5013,
+   "text": "clicks"
+  },
+  {
+   "page": "h07_social.html",
+   "unit": 8,
+   "start": 23,
+   "end": 36,
+   "label": "NAME",
+   "score": 0.8839,
+   "text": "Aditya Bansal"
+  },
+  {
+   "page": "h08_complaint.html",
+   "unit": 3,
+   "start": 5,
+   "end": 23,
+   "label": "NAME",
+   "score": 0.9624,
+   "text": "Meenakshi Sundaram"
+  },
+  {
+   "page": "h08_complaint.html",
+   "unit": 3,
+   "start": 52,
+   "end": 64,
+   "label": "GOV_ID",
+   "score": 0.8977,
+   "text": "002101567890"
+  },
+  {
+   "page": "h08_complaint.html",
+   "unit": 3,
+   "start": 73,
+   "end": 81,
+   "label": "ADDRESS",
+   "score": 0.9701,
+   "text": "Mylapore"
+  },
+  {
+   "page": "h08_complaint.html",
+   "unit": 4,
+   "start": 31,
+   "end": 41,
+   "label": "GOV_ID",
+   "score": 0.8187,
+   "text": "9444188221"
+  },
+  {
+   "page": "h08_complaint.html",
+   "unit": 4,
+   "start": 64,
+   "end": 106,
+   "label": "ADDRESS",
+   "score": 0.9955,
+   "text": "5, Kutchery Road, Mylapore, Chennai 600004"
+  },
+  {
+   "page": "h08_complaint.html",
+   "unit": 4,
+   "start": 119,
+   "end": 129,
+   "label": "GOV_ID",
+   "score": 0.5073,
+   "text": "CKLPS4412M"
+  },
+  {
+   "page": "h08_complaint.html",
+   "unit": 5,
+   "start": 59,
+   "end": 77,
+   "label": "NAME",
+   "score": 0.7197,
+   "text": "Sundaram Venkatesh"
+  },
+  {
+   "page": "h08_complaint.html",
+   "unit": 6,
+   "start": 14,
+   "end": 32,
+   "label": "NAME",
+   "score": 0.8208,
+   "text": "Meenakshi Sundaram"
+  }
+ ]
+}

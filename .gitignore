@@ -1,0 +1,8 @@
+node_modules/
+server/.env
+eval/results/
+eval/results-*/
+eval/units*.json
+eval/models/files/
+__pycache__/
+.DS_Store

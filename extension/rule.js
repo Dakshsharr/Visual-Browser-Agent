@@ -5,7 +5,8 @@ globalThis.INPUT_DETECTION_RULES = [
         keywords: [
             "full-name", "fullname", "first-name", "firstname",
             "last-name", "lastname", "middle-name", "middlename",
-            "given-name", "family-name", "your-name"
+            "given-name", "family-name", "your-name",
+            "cc-name", "name-on-card", "card-holder"
         ]
     },
     {
@@ -133,7 +134,9 @@ globalThis.INPUT_DETECTION_RULES = [
         keywords: [
             "address", "home-address", "residential-address",
             "street-address", "address-line", "postal-address"
-        ]
+        ],
+        // "email-address", "ip-address", "web-address" are not home addresses
+        exclude: ["email", "mail", "ip", "web", "url", "site", "wallet"]
     },
     {
         category: "PIN / ZIP Code",
@@ -287,6 +290,88 @@ globalThis.INPUT_DETECTION_RULES = [
     }
 ];
 
+// ------------------------------------------------------------------
+// Checks used by the text rules below to throw away look-alike numbers.
+// ------------------------------------------------------------------
+
+// Verhoeff checksum: the last digit of every real Aadhaar number is a
+// Verhoeff check digit, so random 12-digit numbers (order IDs, UPI
+// reference numbers, tracking IDs) fail this ~90% of the time.
+const VERHOEFF_D = [
+    [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], [1, 2, 3, 4, 0, 6, 7, 8, 9, 5],
+    [2, 3, 4, 0, 1, 7, 8, 9, 5, 6], [3, 4, 0, 1, 2, 8, 9, 5, 6, 7],
+    [4, 0, 1, 2, 3, 9, 5, 6, 7, 8], [5, 9, 8, 7, 6, 0, 4, 3, 2, 1],
+    [6, 5, 9, 8, 7, 1, 0, 4, 3, 2], [7, 6, 5, 9, 8, 2, 1, 0, 4, 3],
+    [8, 7, 6, 5, 9, 3, 2, 1, 0, 4], [9, 8, 7, 6, 5, 4, 3, 2, 1, 0]
+];
+const VERHOEFF_P = [
+    [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], [1, 5, 7, 6, 2, 8, 3, 0, 9, 4],
+    [5, 8, 0, 3, 7, 9, 6, 1, 4, 2], [8, 9, 1, 6, 0, 4, 3, 5, 2, 7],
+    [9, 4, 5, 3, 1, 2, 7, 8, 6, 0], [4, 2, 8, 6, 5, 7, 3, 9, 0, 1],
+    [2, 7, 9, 3, 8, 0, 6, 4, 1, 5], [7, 0, 4, 6, 9, 1, 3, 2, 5, 8]
+];
+
+function verhoeffValid(digits) {
+    let c = 0;
+    const reversed = digits.split("").reverse();
+    for (let i = 0; i < reversed.length; i++) {
+        c = VERHOEFF_D[c][VERHOEFF_P[i % 8][Number(reversed[i])]];
+    }
+    return c === 0;
+}
+
+// Luhn checksum: every real credit/debit card number passes it.
+function luhnValid(digits) {
+    let sum = 0;
+    for (let i = 0; i < digits.length; i++) {
+        let d = Number(digits[digits.length - 1 - i]);
+        if (i % 2 === 1) {
+            d *= 2;
+            if (d > 9) d -= 9;
+        }
+        sum += d;
+    }
+    return sum % 10 === 0;
+}
+
+// Card numbers must also start with a real network prefix and have
+// the right length for that network.
+const CARD_NETWORKS = [
+    { name: "Visa", prefix: /^4/, lengths: [13, 16, 19] },
+    { name: "Mastercard", prefix: /^(5[1-5]|222[1-9]|22[3-9]\d|2[3-6]\d\d|27[01]\d|2720)/, lengths: [16] },
+    { name: "Amex", prefix: /^3[47]/, lengths: [15] },
+    { name: "RuPay", prefix: /^(60|65|81|82|508|353|356)/, lengths: [16] },
+    { name: "Discover", prefix: /^(6011|64[4-9]|65)/, lengths: [16, 17, 18, 19] },
+    { name: "Diners", prefix: /^(36|38|30[0-5])/, lengths: [14, 15, 16, 17, 18, 19] },
+    { name: "JCB", prefix: /^35(2[89]|[3-8]\d)/, lengths: [16, 17, 18, 19] }
+];
+
+function cardNetworkValid(digits) {
+    return CARD_NETWORKS.some(
+        (n) => n.prefix.test(digits) && n.lengths.includes(digits.length)
+    );
+}
+
+const onlyDigits = (value) => value.replace(/\D/g, "");
+
+// Words that, right before a number, mean "this is some kind of ID or
+// reference, not personal data".
+const ID_CONTEXT = /\b(order|invoice|inv|ref|reference|txn|transaction|tracking|ticket|isbn|sku|seller|job|application|urn|utr|consumer|account\s*(?:no|number|id)|a\/c|customer\s*(?:id|no)|policy|registration|serial|version|gstin|bill|item|product|model)\b/;
+
+// ctx (built in content.js) holds lower-cased text around the match:
+//   before: text just before the match in the same block
+//   label:  text of the previous sibling cell / <dt> / label element
+//   header: text of the table column header, if the match is in a table
+function nearText(ctx) {
+    return `${ctx.before.slice(-30)} | ${ctx.label} | ${ctx.header}`;
+}
+
+globalThis.PII_CHECKS = { verhoeffValid, luhnValid, cardNetworkValid, onlyDigits };
+
+// ------------------------------------------------------------------
+// Text rules. Each rule has a regex to find candidates and an optional
+// validate(value, ctx) that returns false to drop a candidate.
+// ------------------------------------------------------------------
 globalThis.TEXT_DETECTION_RULES = [
 
     {
@@ -295,33 +380,128 @@ globalThis.TEXT_DETECTION_RULES = [
     },
 
     {
+        category: "UPI ID",
+        // name@handle where handle is a known UPI provider (no ".com" etc.)
+        pattern: /\b[a-zA-Z0-9._-]{2,256}@(?:ok(?:axis|sbi|hdfcbank|icici)|ybl|ibl|axl|paytm|upi|apl|yapl|icici|sbi|hdfcbank|axisbank|kotak|barodampay|aubank|idfcbank|indus|federal|rbl|pnb|boi|unionbank|jupiteraxis|fbl|waaxis|wahdfcbank|wasbi|waicici)\b(?![.@\w])/g
+    },
+
+    {
         category: "Indian Phone Number",
-        pattern: /\b(?:\+91[-\s]?)?[6-9]\d{9}\b/g
+        // 9876543210, +91 9876543210, +91-98765-43210, 98765 43210, 09876543210
+        pattern: /(?<![\w+])(?<!\d[\s-])(?:\+91[\s-]?|0)?[6-9]\d{4}[\s-]?\d{5}(?![\w])(?![\s-]\d)/g,
+        validate(value, ctx) {
+            const near = nearText(ctx);
+            if (/\b(phone|mobile|mob|tel|telephone|contact|call|whatsapp|reach|cell)\b/.test(near)) return true;
+            return !ID_CONTEXT.test(near);
+        }
     },
 
     {
         category: "Aadhaar ID",
-        pattern: /\b\d{4}[\s-]?\d{4}[\s-]?\d{4}\b/g
+        // 12 digits, optionally in groups of 4; not part of a longer number
+        pattern: /(?<![\w-])(?<!\d[\s-])[2-9]\d{3}[\s-]?\d{4}[\s-]?\d{4}(?![\w])(?![\s-]\d)/g,
+        validate(value, ctx) {
+            const digits = onlyDigits(value);
+            if (digits.length !== 12 || !verhoeffValid(digits)) return false;
+            const near = nearText(ctx);
+            if (/\b(apaar|abc id)\b/.test(near)) return false;
+            if (/\b(aadha?ar|uid|uidai)\b/.test(near)) return true;
+            return !ID_CONTEXT.test(near);
+        }
+    },
+
+    {
+        category: "Health ID",
+        // ABHA number: 14 digits written as 12-3456-7890-1234
+        pattern: /(?<![\w-])\d{2}-\d{4}-\d{4}-\d{4}(?![\w-])/g
     },
 
     {
         category: "PAN ID",
-        pattern: /\b[A-Z]{5}\d{4}[A-Z]\b/gi
+        // AAAPA1234A. The 4th letter is the holder type (P = person, C = company, ...)
+        pattern: /\b[A-Z]{3}[ABCFGHLJPT][A-Z]\d{4}[A-Z]\b/g
     },
 
     {
         category: "Indian PIN Code",
-        pattern: /\b[1-9]\d{5}\b/g
+        // 6 digits (560038 or 560 038). First digit 1-8.
+        pattern: /(?<![\w-])[1-8]\d{2}\s?\d{3}(?![\w-])/g,
+        validate(value, ctx) {
+            // Accept only with a PIN/postal keyword nearby, or when it ends an
+            // address, e.g. "..., Bengaluru, Karnataka 560038".
+            if (/\b(pin|pincode|pin code|postal|zip|zipcode)\b/.test(nearText(ctx))) return true;
+            return /,\s*[a-z][a-z .]*[\s,-]*$/.test(ctx.before);
+        }
     },
 
     {
         category: "IFSC Code",
-        pattern: /\b[A-Z]{4}0[A-Z0-9]{6}\b/gi
+        pattern: /\b[A-Z]{4}0[A-Z0-9]{6}\b/g
+    },
+
+    {
+        category: "OTP",
+        // a 4-8 digit code right after "OTP is" / "verification code:" etc.
+        pattern: /(?<![\w-])\d{4,8}(?![\w-])/g,
+        validate(value, ctx) {
+            return /\b(otp|one[\s-]time[\s-]password|verification code)\b[^\d]{0,15}$/.test(ctx.before);
+        }
     },
 
     {
         category: "Credit/Debit Card Number",
-        pattern: /\b(?:\d[ -]*?){13,19}\b/g
+        pattern: /(?<![\w-])\d(?:[ -]?\d){12,18}(?![\w-])/g,
+        validate(value, ctx) {
+            const digits = onlyDigits(value);
+            if (!luhnValid(digits) || !cardNetworkValid(digits)) return false;
+            const near = nearText(ctx);
+            if (/\b(card|visa|mastercard|rupay|amex|credit|debit)\b/.test(near)) return true;
+            return !ID_CONTEXT.test(near);
+        }
+    },
+
+    // ---- IDs that look like ordinary numbers/codes. These only count
+    // ---- when the right label is right next to them.
+
+    {
+        category: "Bank Account Number",
+        pattern: /(?<![\w-])\d{9,18}(?![\w-])/g,
+        validate(value, ctx) {
+            return /\b(account\s*(?:no|number)|a\/c|acct|bank account)\b/.test(nearText(ctx));
+        }
+    },
+
+    {
+        category: "APAAR ID",
+        pattern: /(?<![\w-])\d{4}[\s-]?\d{4}[\s-]?\d{4}(?![\w-])/g,
+        validate(value, ctx) {
+            return /\b(apaar|abc id|academic bank of credits)\b/.test(nearText(ctx));
+        }
+    },
+
+    {
+        category: "Passport Number",
+        // Indian passport: 1 letter + 7 digits
+        pattern: /\b[A-Z][1-9]\d{6}\b/g,
+        validate(value, ctx) {
+            return /\bpassport\b/.test(nearText(ctx));
+        }
+    },
+
+    {
+        category: "Student ID",
+        pattern: /\b(?=[A-Z0-9\/-]*\d)[A-Z0-9][A-Z0-9\/-]{3,19}\b/g,
+        validate(value, ctx) {
+            return /\b(roll\s*(?:no|number)|student\s*id|enrol?ment\s*(?:no|number))\b/.test(nearText(ctx));
+        }
+    },
+
+    {
+        category: "Employee ID",
+        pattern: /\b(?=[A-Z0-9\/-]*\d)[A-Z0-9][A-Z0-9\/-]{3,19}\b/g,
+        validate(value, ctx) {
+            return /\b(employee\s*(?:id|no|code)|emp\s*id|staff\s*id)\b/.test(nearText(ctx));
+        }
     }
 
 ];

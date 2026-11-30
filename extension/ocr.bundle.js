@@ -1375,26 +1375,30 @@ function preprocessImage(image) {
     img.src = image;
   });
 }
-async function recogniseText(image) {
-  const worker = await (0, import_tesseract.createWorker)("eng", 1, {
-    workerPath: chrome.runtime.getURL("ocr-assets/worker.min.js"),
-    corePath: chrome.runtime.getURL("ocr-assets/tesseract-core-simd.js"),
-    langPath: chrome.runtime.getURL("ocr-assets"),
-    workerBlobURL: false,
-    gzip: true
-  });
-  try {
-    const processedImage = await preprocessImage(image);
-    const result = await worker.recognize(processedImage, {}, {
-      text: true,
-      tsv: true
+var workerPromise = null;
+function getWorker() {
+  if (!workerPromise) {
+    workerPromise = (0, import_tesseract.createWorker)("eng", 1, {
+      workerPath: chrome.runtime.getURL("ocr-assets/worker.min.js"),
+      corePath: chrome.runtime.getURL("ocr-assets/tesseract-core-simd.js"),
+      langPath: chrome.runtime.getURL("ocr-assets"),
+      workerBlobURL: false,
+      gzip: true
+    }).catch((err) => {
+      workerPromise = null;
+      throw err;
     });
-    console.log("TESSERACT RESULT:", result);
-    console.log("TESSERACT DATA:", result.data);
-    return result.data;
-  } finally {
-    await worker.terminate();
   }
+  return workerPromise;
+}
+async function recogniseText(image) {
+  const worker = await getWorker();
+  const processedImage = await preprocessImage(image);
+  const result = await worker.recognize(processedImage, {}, {
+    text: true,
+    tsv: true
+  });
+  return result.data;
 }
 function extractOCRWords(tsv) {
   const lines = tsv.split("\n");

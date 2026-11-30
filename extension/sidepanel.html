@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Privacy Browser Agent</title>
+<link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="title">Privacy Browser Agent</div>
+    <div class="status">
+      <span id="serverStatus" class="dot grey" title="Planner server"></span><span id="serverText">checking server…</span>
+      <span class="sep">·</span>
+      <span id="modelStatus" class="dot grey" title="On-device model"></span><span id="modelText">loading model…</span>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button data-tab="agent" class="active">Agent</button>
+  <button data-tab="ledger">Privacy ledger</button>
+  <button data-tab="vault">Vault</button>
+  <button data-tab="settings">Settings</button>
+</nav>
+
+<!-- ============================== AGENT ============================== -->
+<section id="tab-agent" class="tab active">
+  <label class="lbl" for="task">What should the agent do on this page?</label>
+  <textarea id="task" rows="3" placeholder="e.g. Fill in the scholarship application with my details and submit it"></textarea>
+  <div class="chips">
+    <button class="chip" data-task="Apply for the merit scholarship: fill in the application with my details and submit it">Scholarship form</button>
+    <button class="chip" data-task="Update my bank KYC details and submit">Bank KYC</button>
+    <button class="chip" data-task='Contact the help desk with the message "I have not received my scholarship for October, please check."'>Help desk message</button>
+  </div>
+
+  <div class="modes" role="radiogroup" aria-label="Mode">
+    <label><input type="radio" name="mode" value="fast"><span><b>Fast</b><small>rules only</small></span></label>
+    <label><input type="radio" name="mode" value="balanced"><span><b>Balanced</b><small>rules + ML</small></span></label>
+    <label><input type="radio" name="mode" value="thorough"><span><b>Thorough</b><small>+ screenshot + OCR</small></span></label>
+  </div>
+
+  <div class="row">
+    <button id="run" class="primary">Run agent</button>
+    <button id="stop" class="ghost" disabled>Stop</button>
+    <span class="spacer"></span>
+    <button id="preview" class="ghost" title="Sanitize the current page and show what would be sent, without sending anything">Preview</button>
+  </div>
+  <div class="row small">
+    <button id="redactPage" class="link">Redact this page (demo)</button>
+    <button id="restorePage" class="link">Restore page</button>
+  </div>
+
+  <div id="summary" class="summary hidden"></div>
+  <div id="steps"></div>
+</section>
+
+<!-- ============================== LEDGER ============================== -->
+<section id="tab-ledger" class="tab">
+  <p class="hint">Every request sent to the planner, with what was removed before sending and the result of the leak checks. Real values are never stored here.</p>
+  <div class="row">
+    <button id="exportLedger" class="ghost">Export JSON</button>
+    <button id="clearLedger" class="ghost">Clear</button>
+  </div>
+  <div id="ledgerStats" class="stats"></div>
+  <div id="ledger"></div>
+</section>
+
+<!-- ============================== VAULT ============================== -->
+<section id="tab-vault" class="tab">
+  <p class="hint">Your details for filling forms. They are stored only in this browser. The planner sees only the names of these fields, like <code>{{vault.email}}</code>, and the extension fills in the real value on your device.</p>
+  <div class="row">
+    <button id="loadDemo" class="ghost">Load demo profile</button>
+    <button id="clearVault" class="ghost">Clear</button>
+    <span class="spacer"></span>
+    <button id="saveVault" class="primary">Save</button>
+  </div>
+  <form id="vaultForm" class="vault"></form>
+  <div id="vaultSaved" class="ok hidden">Saved.</div>
+</section>
+
+<!-- ============================== SETTINGS ============================== -->
+<section id="tab-settings" class="tab">
+  <label class="lbl" for="serverUrl">Planner server URL</label>
+  <input id="serverUrl" type="text" placeholder="http://localhost:8787">
+
+  <label class="lbl" for="planner">Planner</label>
+  <select id="planner">
+    <option value="auto">Auto (LLM if the server has one, else offline)</option>
+    <option value="llm">LLM only</option>
+    <option value="heuristic">Offline heuristic planner</option>
+  </select>
+
+  <label class="lbl" for="maxSteps">Maximum steps per task</label>
+  <input id="maxSteps" type="number" min="1" max="100">
+
+  <label class="lbl" for="allowList">Not personal data (one per line)</label>
+  <textarea id="allowList" rows="4" placeholder="Public figures or brand names the model should not hide, e.g.&#10;Rahul Gandhi&#10;Infosys"></textarea>
+
+  <label class="check"><input id="screenshotBalanced" type="checkbox"> Also send a redacted screenshot in Balanced mode</label>
+  <label class="check"><input id="slowMo" type="checkbox"> Slow down steps for demos (0.8 s pause)</label>
+
+  <div class="row"><span class="spacer"></span><button id="saveSettings" class="primary">Save settings</button></div>
+  <div id="settingsSaved" class="ok hidden">Saved.</div>
+
+  <h3>About the modes</h3>
+  <table class="modes-table">
+    <tr><td><b>Fast</b></td><td>Rules only (regex, checksums, labels). Lowest latency. Misses names in plain sentences.</td></tr>
+    <tr><td><b>Balanced</b></td><td>Rules + on-device PII model (names, addresses, usernames). Recommended.</td></tr>
+    <tr><td><b>Thorough</b></td><td>Balanced + redacted screenshot with element markers + OCR check of the screenshot. Slowest, most complete.</td></tr>
+  </table>
+</section>
+
+<script src="rule.js"></script>
+<script src="context-rules.js"></script>
+<script type="module" src="sidepanel.js"></script>
+</body>
+</html>
